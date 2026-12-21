@@ -22,6 +22,16 @@ namespace A101_WEB.Controllers
             return sifre;
         }
 
+        private static string MailAdresi()
+        {
+            string adres = Environment.GetEnvironmentVariable("A101_MAIL_ADDRESS");
+            if (string.IsNullOrEmpty(adres))
+            {
+                adres = ConfigurationManager.AppSettings["MailAddress"];
+            }
+            return adres;
+        }
+
         // GET: Mail
         public ActionResult Index()
         {
@@ -39,8 +49,8 @@ namespace A101_WEB.Controllers
             if (robot1 == robot2)
             {
                 MailMessage mailim = new MailMessage();
-                mailim.To.Add("alperensezen463@yandex.com"); //alici mail adresi
-                mailim.From = new MailAddress("alperensezen463@yandex.com");//gönderilen mail hesabı
+                mailim.To.Add(MailAdresi()); //alici mail adresi
+                mailim.From = new MailAddress(MailAdresi());//gönderilen mail hesabı
                 mailim.Subject = "A101 Sayfasından Bir Mesajınız Var: " + m.Baslik;
                 mailim.Body = "Gönderen Kişinin E-Postası: " + m.UserEmail + "<br> Sayın yetkili," + m.AdSoyad + "Kişisinden gelan mesaşın içeriği aşağıdadır. <br>" + m.Icerik;
                 mailim.IsBodyHtml = true;//mail html formatında olması varsayılır.
@@ -54,7 +64,7 @@ namespace A101_WEB.Controllers
                 SmtpClient smtp = new SmtpClient("smtp.yandex.com", 587);
                 smtp.EnableSsl = true;
                 smtp.UseDefaultCredentials = false;
-                smtp.Credentials = new NetworkCredential("alperensezen463@yandex.com", MailSifresi());
+                smtp.Credentials = new NetworkCredential(MailAdresi(), MailSifresi());
 
                 try
                 {
@@ -83,7 +93,7 @@ namespace A101_WEB.Controllers
                 
                 MailMessage mailim = new MailMessage();
                 mailim.To.Add(m.UserEmailu); //alici mail adresi
-                mailim.From = new MailAddress("alperensezen463@yandex.com");//gönderilen mail hesabı
+                mailim.From = new MailAddress(MailAdresi());//gönderilen mail hesabı
                 mailim.Subject = "A101 Sayfasından Bir Mesajınız Var: " + m.Basliku;
                 mailim.Body = "<h2>Gönderen Bilgileri</h2>" +
                "<p><strong>Gönderen Kişinin E-Postası:</strong> " + email + "</p>" +
@@ -103,7 +113,7 @@ namespace A101_WEB.Controllers
                 SmtpClient smtp = new SmtpClient("smtp.yandex.com", 587);
                 smtp.EnableSsl = true;
                 smtp.UseDefaultCredentials = false;
-                smtp.Credentials = new NetworkCredential("alperensezen463@yandex.com", MailSifresi());
+                smtp.Credentials = new NetworkCredential(MailAdresi(), MailSifresi());
 
                 try
                 {
