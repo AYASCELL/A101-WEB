@@ -1,0 +1,275 @@
+﻿@using A101_WEB.Models
+@model List<TBLZIYARETYORUM>
+@{
+    ViewBag.Title = "Yorumlar";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@{
+    string zisim = "aa";
+    string isimsil = "bb";
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    .xxx-search-container {
+        display: inline-block;
+        margin-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    .xxx-search-input {
+        padding: 5px 10px;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background-color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        width: 200px;
+        color: #333;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+        .xxx-search-input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-color: #007bff;
+        }
+</style>
+
+<!--
+<td>
+    for (int i = 1; i <= 5; i++)
+    { // yıldız döngülü
+        if (i <= x.YILDIZ)
+        {
+            <img src="~/element/doluyildiz.png" width="20px" />
+        }
+        else
+        {
+            <img src="~/element/bosyildiz.png" width="20px" />
+        }
+    }
+
+
+    <td>(x.TARIH.HasValue ? x.TARIH.Value.ToString("dd.MMM.yyyy") : "Tarih yok")</td> // tarih değeri null de döndürebilir
+
+
+</td>
+
+-->
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Ziyaret
+                        <div class="xxx-search-container">
+                            <input type="text" class="xxx-search-input" id="xxx-searchZiyaret" placeholder="Ad/Soyad veya E-Posta ara..." onkeyup="xxx_searchZiyaret()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="ziyaretTable">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Ad/Soyad</th>
+                                    <th>E-Posta</th>
+                                    <th>Yorum</th>
+                                    <th>Tarih</th>
+                                    <th>Yıldız</th>
+                                    <th>Sil</th>
+                                    <th>Güncelle</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model)
+                                {
+                                    zisim = zisim + x.ZIYARETYORUMID;
+                                    isimsil = isimsil + x.ZIYARETYORUMID;
+                                    <tr>
+                                        <td>@x.ZIYARETYORUMID</td>
+                                        <td>@x.ADSOYAD</td>
+                                        <td>@x.MAIL</td>
+                                        <td>
+                                            <a class="btn badge-primary" data-toggle="modal" data-target="#@zisim">
+                                                <span>
+                                                    @(x.YORUM.Length > 20 ? x.YORUM.Substring(0, 20) + "..." : x.YORUM)
+                                                </span>
+
+                                            </a>
+                                        </td>
+                                        <td>@x.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                                        <td>
+                                            @if (x.YILDIZ == 5)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 4)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 3)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 2)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 1)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                        </td>
+                                        <td>
+                                            <div hidden class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Sil", "ZiyaretYorumSil", new { id = x.ZIYARETYORUMID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu yorum kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                            <a class="btn badge-primary" data-toggle="modal" data-target="#@isimsil">
+                                                Sil
+                                            </a>
+                                        </td>
+                                        <td>
+                                            @if (x.DURUM == true)
+                                            {
+                                                <a href="/AdministratorPanel/ZiyaretGosterGizle/@x.ZIYARETYORUMID" type="button" class="btn rounded-pill btn-outline-success">Görünür</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="/AdministratorPanel/ZiyaretGosterGizle/@x.ZIYARETYORUMID" type="button" class="btn rounded-pill btn-outline-danger">Gizli</a>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (x.DURUM == true)
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-success">Görününür</span>
+                                            }
+                                            else
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-danger">Gizli</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <div class="modal fade" id="@zisim" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" style="color:black;" id="exampleModalLongTitle">@x.ADSOYAD</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body" style="color:black; max-height: 400px; overflow-y: auto; word-wrap: break-word; white-space: normal;">
+                                                    <p>@x.YORUM</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal fade" id="@isimsil" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" style="color:black;" id="exampleModalLongTitle">Yorum Sil</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body" style="color:black; max-height: 400px; overflow-y: auto; word-wrap: break-word; white-space: normal;">
+                                                    <p>@x.YORUM</p>
+                                                    <p>Yorumu silinecektir. Onaylıyor musunuz?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <a href="/AdministratorPanel/ZiyaretYorumSil/@x.ZIYARETYORUMID" class="btn btn-secondary">Evet</a>
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hayır</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+
+<script>
+    function xxx_searchZiyaret() {
+        var input = document.getElementById("xxx-searchZiyaret").value.toLowerCase();
+        var table = document.getElementById("ziyaretTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            var ePosta = rows[i].getElementsByTagName("td")[2].textContent.toLowerCase();
+            if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@if (TempData["ziyaretyorumsil"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Yorum Silindi",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["ggg"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Yorum Düzenlendi",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

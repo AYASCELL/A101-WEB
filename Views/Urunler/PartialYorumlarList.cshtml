@@ -1,0 +1,35 @@
+﻿@using A101_WEB.Models
+@model List<TBLYORUM>
+
+@{
+    A101WEBEntities db = new A101WEBEntities();
+}
+
+<h3 class="mb-5 h4 font-weight-bold">@Model.Count YORUM</h3>
+<ul class="comment-list">
+
+    @foreach (var x in Model)
+    {
+        var admin = db.TBLADMIN.FirstOrDefault(e => e.EMAIL == x.MAIL);
+        string rol = admin != null ? "Admin" : "Üye";
+
+        <li class="comment">
+            <div class="vcard bio">
+                <img src="~/element/useryorum.png">
+            </div>
+            <div class="comment-body">
+                <h3>@x.ADSOYAD</h3>
+                <h6>@rol</h6>
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <img src="@Url.Content(i <= x.YILDIZ ? "~/element/doluyildiz.png" : "~/element/bosyildiz.png")" width="30" />
+                }
+
+                <div class="meta mb-2">@x.TARIH.Value.ToString("dd.MMMM.yyyy")</div>
+                <p style="text-align:left;">@x.YORUM</p>
+                <!--<p><a href="#" class="reply">Reply</a></p>-->
+            </div>
+        </li>
+    }
+
+</ul>

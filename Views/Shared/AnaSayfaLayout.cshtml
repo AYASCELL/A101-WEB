@@ -1,0 +1,191 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+
+@{
+    A101_WEB.Models.A101WEBEntities dd = new A101_WEB.Models.A101WEBEntities();
+    var aadres = dd.TBLANASAYFA.FirstOrDefault().ADRES.ToString();
+    var atelefon = dd.TBLANASAYFA.FirstOrDefault().TELEFON.ToString();
+    var aeposta = dd.TBLANASAYFA.FirstOrDefault().EPOSTA.ToString();
+}
+
+
+
+<style>
+    .daire {
+        background-image: url(resim adresi);
+        height: 50;
+        width: 50;
+        -moz-border-radius: 75px;
+        -webkit-border-radius: 75px;
+    }
+</style>
+<div class="bg-top navbar-light d-flex flex-column-reverse">
+    <div class="container py-3">
+        <div class="row no-gutters d-flex align-items-center align-items-stretch">
+            <div class="col-md-4 d-flex align-items-center py-4">
+                <a class="navbar-brand" href="/AnaSayfa/Index"><b style="color:#00bad3; font-size:40px;">A101</b> <span>Harca Harca Bitmez</span></a>
+            </div>
+            <div class="col-lg-8 d-block">
+                <div class="row d-flex">
+                    <div class="col-md d-flex topper align-items-center align-items-stretch py-md-4">
+                        <div class="icon d-flex justify-content-center align-items-center"><span class="ion-ios-paper-plane"></span></div>
+                        <div class="text">
+                            <span>E-Posta</span>
+                            <span>@aeposta</span>
+                        </div>
+                    </div>
+                    <div class="col-md d-flex topper align-items-center align-items-stretch py-md-4">
+                        <div class="icon d-flex justify-content-center align-items-center"><span class="ion-ios-call"></span></div>
+                        <div class="text">
+                            <span>Telefon</span>
+                            <span>@atelefon</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+  <!--  <div class="top-social-menu py-2 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <p class="social mb-0">
+                        <a href="#"><i class="ion-logo-facebook"></i><span class="sr-only">Facebook</span></a>
+                        <a href="#"><i class="ion-logo-twitter"></i><span class="sr-only">Twitter</span></a>
+                        <a href="#"><i class="ion-logo-googleplus"></i><span class="sr-only">Googleplus</span></a>
+                    </p>
+                </div>
+                <div class="col text-right">
+                    <a href="#" class="btn-link">Request A Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>-->
+</div>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark ftco-navbar-light" id="ftco-navbar">
+    <div class="container d-flex align-items-center">
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="oi oi-menu"></span> Menü
+        </button>
+        <!--  <form action="#" class="searchform order-lg-last">
+             <div class="form-group d-flex">
+                 <input type="text" class="form-control pl-3" placeholder="Search">
+            <button type="submit" placeholder="" class="form-control search"><span class="ion-ios-search"></span></button>
+        </div>
+            </form>-->
+        <div class="collapse navbar-collapse" id="ftco-nav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item active"><a href="/AnaSayfa/Index" class="nav-link">Ana Sayfa</a></li>
+                <li class="nav-item"><a href="/AnaSayfa/Hakkimda" class="nav-link">Hakkımızda</a></li>
+                <li class="nav-item"><a href="/AnaSayfa/Takim" class="nav-link">Takım</a></li>
+                <li class="nav-item"><a href="/AnaSayfa/TumHaberler" class="nav-link">Duyurular</a></li>
+                <!--  <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li> -->
+                <li class="nav-item"><a href="/AnaSayfa/TumYazilar" class="nav-link">Ürünler</a></li>
+                <li class="nav-item"><a href="/AnaSayfa/Iletisim" class="nav-link">İletişim</a></li>
+                <!--<li class="nav-item"><a href="~/Admin/YaziYonetim" class="nav-link">Yönetim</a></li>-->
+            </ul>
+
+
+        </div>
+        <div style="text-align:right;" id="ftco-nav">
+            <!--class="collapse navbar-collapse"-->
+
+            <ul style="text-align:right;" class="navbar-nav mr-auto">
+
+                @if (Session["isim"] != null)
+                {
+                    <div class="btn-group">
+
+                        <button type="button" style="color:#fff" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img src="~/element/user.png" class="daire" /> @Session["isim"]
+                        </button>
+                        <div class="dropdown-menu">
+                            <a class="btn btn-light dropdown-item" href="/UyeIslem/Index/">Hesap</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="btn btn-danger dropdown-item " href="/Uye/Logout">Çıkış Yap</a>
+                        </div>
+                    </div>
+                    <li class="nav-item">
+                        <a href="/Uye/Logout" class="nav-link" style="color: #fff;">Çıkış Yap</a>
+                    </li>
+
+                }
+                else
+                {
+                    <li>
+                        <a href="/Uye/UyelikIslem" class="nav-link" style="color: #fff;">Giriş Yap</a>
+                    </li>
+                }
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+@RenderBody()
+
+<footer class="ftco-footer ftco-bg-dark ftco-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-md-6 col-lg-3 d">
+                <div class="ftco-footer-widget mb-5">
+                    <h2 class="ftco-heading-2">İletişim Adreslerimiz</h2>
+                    <div class="block-23 mb-3">
+                        <ul>
+                            <li><span class="icon icon-map-marker"></span><span class="text">@aadres</span></li>
+                            <li><a href="#"><span class="icon icon-phone"></span><span class="text">@atelefon</span></a></li>
+                            <li><a href="#"><span class="icon icon-envelope"></span><span class="text">@aeposta</span></a></li>
+                        </ul>
+                    </div>
+                    <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-3">
+                        <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                        <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                        <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <!--            <div class="col-md-6 col-lg-2">
+                  <div class="ftco-footer-widget mb-5 ml-md-4">
+                      <h2 class="ftco-heading-2">Links</h2>
+                      <ul class="list-unstyled">
+                          <li><a href="#"><span class="ion-ios-arrow-round-forward mr-2"></span>Home</a></li>
+                          <li><a href="#"><span class="ion-ios-arrow-round-forward mr-2"></span>About</a></li>
+                          <li><a href="#"><span class="ion-ios-arrow-round-forward mr-2"></span>Services</a></li>
+                          <li><a href="#"><span class="ion-ios-arrow-round-forward mr-2"></span>Projects</a></li>
+                          <li><a href="#"><span class="ion-ios-arrow-round-forward mr-2"></span>Contact</a></li>
+                      </ul>
+                  </div>
+              </div>
+
+              <div class="col-md-6 col-lg-3">
+                  <div class="ftco-footer-widget mb-5">
+                      <h2 class="ftco-heading-2">Subscribe Us!</h2>
+                      <form action="#" class="subscribe-form">
+                          <div class="form-group">
+                              <input type="text" class="form-control mb-2 text-center" placeholder="Enter email address">
+                              <input type="submit" value="Subscribe" class="form-control submit px-3">
+                          </div>
+                      </form>
+                  </div>
+              </div>-->
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+
+                <p>
+                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    <a href="/Login/Login" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; position: relative;" target="_blank">&copy;</a>
+                    <script>document.write(new Date().getFullYear());</script> A101 <i class="icon-heart" aria-hidden="true"></i> <a href="" target="_blank">Ekstra</a>
+                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+

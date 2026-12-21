@@ -1,0 +1,268 @@
+﻿@using A101_WEB.Models;
+@model List<TBLYAZIRESIM>
+
+@{
+    ViewBag.Title = "GorselEkle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <!--Start Dashboard Content
+
+    <div class="card mt-3">
+        <div class="card-content">
+            <div class="row row-group m-0">
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">9526 <span class="float-right"><i class="fa fa-shopping-cart"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Total Orders <span class="float-right">+4.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">8323 <span class="float-right"><i class="fa fa-usd"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Total Revenue <span class="float-right">+1.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">6200 <span class="float-right"><i class="fa fa-eye"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Visitors <span class="float-right">+5.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">5630 <span class="float-right"><i class="fa fa-envira"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Messages <span class="float-right">+2.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Görsel Ekle
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <!-- <a href="/Admin/YeniYonetim" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>-->
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin:20px;">
+
+                        @using (Html.BeginForm("GorselKaydet", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                            <div hidden class="form-group">
+                                <input type="text" name="YAZIID" value="@ViewBag.cuid" @* acıklama satırı hidden gizle*@ class="form-control col-md-4" />
+                            </div>
+                            <div class="form-group">
+                                <input type="text" name="BASLIK" required value="" class="form-control col-md-4" placeholder="Görsel için başlık yazın" />
+                            </div>
+
+                            <br />
+                            <div class="row">
+                                <div class="form-group col-md-4">
+                                    @Html.Label("RESİM SEÇ")
+                                    <input class="form-control"
+                                           id="resim"
+                                           required
+                                           type="file"
+                                           onchange="$('.resim')[0].src =
+window.URL.createObjectURL(this.files[0])"
+                                           name="RESIM" />
+                                </div>
+                                <div class="col-md-8">
+                                    <img class="resim" id="secilenresim"
+                                         style="width:200px;height:180px; border:2px solid purple;" />
+                                </div>
+                            </div>
+                            <br />
+
+                            <button class="btn btn-success">KAYDET</button>
+                        }
+                    </div>
+                </div>
+            </div><!--End Row-->
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Görseller
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <a href="/Admin/YeniPersonel" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless">
+                            <thead>
+                                <tr>
+                                    <td>ID</td>
+                                    <td>BAŞLIK</td>
+                                    <td>RESİM</td>
+                                    <td>SİL</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.Count() > 0)
+                                {
+
+                                    foreach (var x in Model)
+                                    {//ctrl k d düzenle
+                                        <tr>
+                                            <td>@x.ID</td>
+                                            <td>@x.BASLIK</td>
+                                            <td><img src="~/Resimler/@x.RESIM" height="100" style="border-radius:5px;" /></td>
+                                            <td><a href="/Admin/GorselSil/@x.ID" class="btn rounded-pill btn-outline-danger">Sil</a></td>
+                                        </tr>
+                                    }
+
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">
+                                            <div style="border-radius: 10px;" class="alert-info"><h4 style="text-align:center; margin:10px; padding:10px;">Bu üründe kayıtlı görsel yok</h4></div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                    @if (TempData["gorsel"] != null)
+                    {
+
+                        <script>
+                            Swal.fire({
+                                title: "Kaydedildi",
+                                icon: "success",
+                                draggable: true
+                            })</script>
+                    }
+                </div>
+            </div>
+        </div>
+
+
+        <!--End Dashboard Content-->
+        <!--start overlay-->
+        <div class="overlay toggle-menu"></div>
+        <!--end overlay-->
+
+    </div>
+    <!-- End container-fluid-->
+
+</div><!--End content-wrapper-->
+<!--Start Back To Top Button-->
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+<!--End Back To Top Button-->
+<!--Start footer-->
+
+
+@if (TempData["ekle"] != null)
+{
+    <script type="text/javascript">
+        toastr["success"]("Yeni Kayıt Tamamlandı!!!")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["guncelle"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("Değişiklikler Kaydedildi!")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
+    </script>
+}
+
+@if (TempData["sil"] != null)
+{
+    <script type="text/javascript">
+        toastr["info"]("Kaydınız Silindi!")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+
+    </script>
+}
+

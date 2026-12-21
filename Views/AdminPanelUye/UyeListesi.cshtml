@@ -1,0 +1,165 @@
+﻿@using A101_WEB.Models
+@model List<TBLUYELER>
+@{
+    ViewBag.Title = "UyeListesi";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@{
+    string uisim = "aa";
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    .xxx-search-container {
+        display: inline-block;
+        margin-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    .xxx-search-input {
+        padding: 5px 10px;
+        border-radius: 15px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background-color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        width: 200px;
+        color: #333;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+        .xxx-search-input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-color: #007bff;
+        }
+</style>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Üyeler
+                        <div class="xxx-search-container">
+                            <input type="text" class="xxx-search-input" id="xxx-searchUye" placeholder="Ad/Soyad, E-Posta veya Kullanıcı Adı ara..." onkeyup="xxx_searchUye()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="uyeTable">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Ad/Soyad</th>
+                                    <th>E-Posta</th>
+                                    <th>Kullanıcı Adı</th>
+                                    <th>Adres</th>
+                                    <th>Cinsiyet</th>
+                                    <th>***</th>
+                                    <th>Sil</th>
+                                    <th>Erişim Güncelle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model)
+                                {
+                                    uisim = uisim + x.UYEID;
+                                    <tr>
+                                        <td>@x.UYEID</td>
+                                        <td>@x.ADSOYAD</td>
+                                        <td>@x.MAIL</td>
+                                        <td>@x.KULLANICIADI</td>
+                                        <td>@x.SEHIR</td>
+                                        <td>
+                                            @if (x.CINSIYET == "E")
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-success">ERKEK</span>
+                                            }
+                                            else
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-danger">KADIN</span>
+                                            }
+                                        </td>
+                                        <td><!--x.TARIH.Value.ToString("dd.MMM.yyyy")-->***</td>
+                                        <td>
+                                            <div class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Sil", "UyeSil", new { id = x.UYEID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu yorum kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @if (x.DURUM == true)
+                                            {
+                                                <a href="/AdminPanelUye/UyeBan/@x.UYEID" type="button" class="btn rounded-pill btn-outline-success">AÇIK</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="/AdminPanelUye/UyeBan/@x.UYEID" type="button" class="btn rounded-pill btn-outline-danger">KAPALI</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+
+<script>
+    function xxx_searchUye() {
+        var input = document.getElementById("xxx-searchUye").value.toLowerCase();
+        var table = document.getElementById("uyeTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            var ePosta = rows[i].getElementsByTagName("td")[2].textContent.toLowerCase();
+            var kullaniciAdi = rows[i].getElementsByTagName("td")[3].textContent.toLowerCase();
+            if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1 || kullaniciAdi.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+@if (TempData["sil"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        Swal.fire({
+            title: "Üye Silindi",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["yasak"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        Swal.fire({
+            title: "Üye Yasaklandı",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

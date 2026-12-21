@@ -1,0 +1,308 @@
+﻿@using A101_WEB.Models
+@model Sinifim
+@{
+    ViewBag.Title = "Takim";
+    Layout = "~/Views/Shared/AnaSayfaLayout.cshtml";
+}
+
+@{
+    string yisim = "yy";
+    string pisim = "pp";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Takım</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/a101/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="~/a101/css/animate.css">
+
+    <link rel="stylesheet" href="~/a101/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/a101/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/a101/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="~/a101/css/aos.css">
+
+    <link rel="stylesheet" href="~/a101/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="~/a101/css/flaticon.css">
+    <link rel="stylesheet" href="~/a101/css/icomoon.css">
+    <link rel="stylesheet" href="~/a101/css/style.css">
+    <style>
+        .abcde-search-container {
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .abcde-search-input {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            background-color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            width: 300px;
+            color: #333;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+
+            .abcde-search-input:focus {
+                outline: none;
+                background-color: rgba(255, 255, 255, 0.9);
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                border-color: #007bff;
+            }
+    </style>
+</head>
+<body>
+    <!-- END nav -->
+    @{
+        A101WEBEntities resim = new A101WEBEntities();
+        var resimyolu = resim.TBLMENURESIM.Where(x => x.ID == 2).FirstOrDefault().RESIM;
+    }
+    <section class="hero-wrap hero-wrap-2" style="background-image: url('../MenuResimler/@resimyolu'); ">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 ftco-animate text-center">
+                    <h1 class="mb-2 bread">Takım</h1>
+                    <!--  <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Blog <i class="ion-ios-arrow-forward"></i></span></p>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-8 text-center heading-section ftco-animate">
+                    <h2 class="mb-4">Yönetim kadromuz</h2>
+                    <div>
+                        <!--Arama motoru buraya-->
+                        <div class="abcde-search-container">
+                            <input type="text" class="abcde-search-input" id="abcde-searchYonetim" placeholder="Ad/Soyad, E-Posta veya Ünvan ara..." onkeyup="abcde_searchYonetim()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                @foreach (var y in Model.yonetimkurulu)
+                {
+                    yisim = yisim + y.ID;
+                    <div class="col-md-6 col-lg-3 ftco-animate" data-type="yonetim">
+                        <div class="staff border" style="border-radius:15px;">
+                            <div class="img-wrap d-flex align-items-stretch">
+                                <div class="img align-self-stretch" style="background-image: url('../YonetimKuruluResim/@y.RESIM');"></div>
+                            </div>
+                            <div class="text pt-3 px-3 pb-4 text-center">
+                                <h3>@y.ADSOYAD</h3>
+                                <span class="position mb-2">@y.UNVAN</span>
+                                <div class="faded">
+                                    <p>@y.MAIL</p>
+                                    <ul class="ftco-social text-center">
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-twitter"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-facebook"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-google-plus"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-instagram"></span></a></li>
+                                    </ul>
+                                </div>
+                                <a class="btn btn-outline-primary" data-toggle="modal" data-target="#@yisim">
+                                    Detaylar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modal YONETIM CV -->
+                    <div class="modal fade" id="@yisim" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" style="max-width: 800px; width: 100%;">
+                            <div class="modal-content" style="border-radius: 15px; text-align: center;">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">@y.ADSOYAD</h1>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="staff border" style="border-radius:15px;">
+                                        <img src="../YonetimKuruluResim/@y.RESIM" style="width: 200px; height: auto; text-align: center; margin-top: 10px; "></img>
+                                        <div class="text pt-3 px-3 pb-4 text-center">
+                                            <h3>@y.ADSOYAD</h3>
+                                            <span class="position mb-2">@y.UNVAN</span>
+                                            <div class="faded">
+                                                <p>@y.MAIL</p>
+                                                <ul class="ftco-social text-center">
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-twitter"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-facebook"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-google-plus"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-instagram"></span></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        @Html.Raw(y.OZGECMIS)
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-toggle="modal" data-target="#@yisim">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="container center">
+            <div class="row justify-content-center mb-5">
+                <div class="col-md-8 text-center heading-section ftco-animate">
+                    <h2 class="mb-4">Personellerimiz</h2>
+                    <div>
+                        <!--Arama motoru buraya-->
+                        <div class="abcde-search-container">
+                            <input type="text" class="abcde-search-input" id="abcde-searchPersonel" placeholder="Ad/Soyad, E-Posta veya Görev ara..." onkeyup="abcde_searchPersonel()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                @foreach (var p in Model.personeltablom)
+                {
+                    pisim = pisim + p.PERID;
+                    <div class="col-md-6 col-lg-3 ftco-animate" data-type="personel">
+                        <div class="staff border" style="border-radius:15px;">
+                            <div class="img-wrap d-flex align-items-stretch">
+                                <div class="img align-self-stretch" style="background-image: url('../PersonelResim/@p.RESIM');"></div>
+                            </div>
+                            <div class="text pt-3 px-3 pb-4 text-center">
+                                <h3>@p.ADSOYAD</h3>
+                                <span class="position mb-2">@p.GOREVI</span>
+                                <div class="faded">
+                                    <p>@p.MAIL</p>
+                                    <ul class="ftco-social text-center">
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-twitter"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-facebook"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-google-plus"></span></a></li>
+                                        <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-instagram"></span></a></li>
+                                    </ul>
+                                </div> <br />
+                                <a class="btn btn btn-outline-primary" data-toggle="modal" data-target="#@pisim">
+                                    Detaylar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal PERSONEL CV -->
+                    <div class="modal fade" id="@pisim" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered" style="max-width: 800px; width: 100%;">
+                            <div class="modal-content" style="border-radius: 15px; text-align: center;">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="exampleModalLabel">@p.ADSOYAD</h1>
+                                </div>
+                                <div class="modal-body" style="overflow-wrap: break-word; word-wrap: break-word; padding: 20px;">
+                                    <div class="staff border" style="border-radius:15px;">
+                                        <img src="../PersonelResim/@p.RESIM" style="width: 200px; height: auto; text-align: center; margin-top: 10px;"></img>
+                                        <div class="text pt-3 px-3 pb-4 text-center">
+                                            <h3>@p.ADSOYAD</h3>
+                                            <span class="position mb-2">@p.GOREVI</span>
+                                            <div class="faded">
+                                                <p>@p.MAIL</p>
+                                                <ul class="ftco-social text-center">
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-twitter"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-facebook"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-google-plus"></span></a></li>
+                                                    <li class="ftco-animate"><a href="#" class="d-flex align-items-center justify-content-center"><span class="icon-instagram"></span></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="padding: 10px;">
+                                        @Html.Raw(p.OZGECMIS)
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-toggle="modal" data-target="#@pisim">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        </div>
+        <!--  <div class="row mt-5">
+            <div class="col text-center">
+                <div class="block-27">
+                    <ul>
+                        <li><a href="#"><</a></li>
+                        <li class="active"><span>1</span></li>
+                        <li><a href="#">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#">4</a></li>
+                        <li><a href="#">5</a></li>
+                        <li><a href="#">></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        </div>-->
+    </section>
+
+    <script src="~/a101/js/jquery.min.js"></script>
+    <script src="~/a101/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="~/a101/js/popper.min.js"></script>
+    <script src="~/a101/js/bootstrap.min.js"></script>
+    <script src="~/a101/js/jquery.easing.1.3.js"></script>
+    <script src="~/a101/js/jquery.waypoints.min.js"></script>
+    <script src="~/a101/js/jquery.stellar.min.js"></script>
+    <script src="~/a101/js/owl.carousel.min.js"></script>
+    <script src="~/a101/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/a101/js/aos.js"></script>
+    <script src="~/a101/js/jquery.animateNumber.min.js"></script>
+    <script src="~/a101/js/scrollax.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="~/a101/js/google-map.js"></script>
+    <script src="~/a101/js/main.js"></script>
+    <script>
+        function abcde_searchYonetim() {
+            var input = document.getElementById("abcde-searchYonetim").value.toLowerCase();
+            var cards = document.querySelectorAll('div[data-type="yonetim"]');
+
+            for (var i = 0; i < cards.length; i++) {
+                var card = cards[i];
+                var adSoyad = card.querySelector("h3").textContent.toLowerCase();
+                var ePosta = card.querySelectorAll("p")[0].textContent.toLowerCase();
+                var unvan = card.querySelector(".position").textContent.toLowerCase();
+                if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1 || unvan.indexOf(input) > -1) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            }
+        }
+
+        function abcde_searchPersonel() {
+            var input = document.getElementById("abcde-searchPersonel").value.toLowerCase();
+            var cards = document.querySelectorAll('div[data-type="personel"]');
+
+            for (var i = 0; i < cards.length; i++) {
+                var card = cards[i];
+                var adSoyad = card.querySelector("h3").textContent.toLowerCase();
+                var ePosta = card.querySelectorAll("p")[0].textContent.toLowerCase();
+                var gorev = card.querySelector(".position").textContent.toLowerCase();
+                if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1 || gorev.indexOf(input) > -1) {
+                    card.style.display = "";
+                } else {
+                    card.style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

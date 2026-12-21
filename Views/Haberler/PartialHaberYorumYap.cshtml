@@ -1,0 +1,149 @@
+﻿
+@model A101_WEB.Models.TBLHABERYORUM
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Single+Day&display=swap" rel="stylesheet">
+<style>
+    .rating {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: center
+    }
+
+    .single-day-regular {
+        font-family: "Single Day", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+
+    .rating > input {
+        display: none
+    }
+
+    .rating > label {
+        position: relative;
+        width: 1em;
+        font-size: 5vw;
+        color: #3e64ff;
+        cursor: pointer
+    }
+
+        .rating > label::before {
+            content: "\2605";
+            position: absolute;
+            opacity: 0
+        }
+
+        .rating > label:hover:before,
+        .rating > label:hover ~ label:before {
+            opacity: 1 !important
+        }
+
+    .rating > input:checked ~ label:before {
+        opacity: 1
+    }
+
+    .rating:hover > input:checked ~ label:before {
+        opacity: 0.4
+    }
+
+    .robotkopyaengel {
+        user-select: none; /* Metin seçimini engeller */
+    }
+
+    h1,
+    p {
+        text-align: center
+    }
+
+    h1 {
+        margin-top: 140px
+    }
+
+    p {
+        font-size: 1.0rem
+    }
+
+    @@media only screen and (max-width: 600px) {
+        h1 {
+            font-size: 10px
+        }
+
+        p {
+            font-size: 10px
+        }
+    }
+</style>
+<!--#FFD600-->  
+<div class="comment-form-wrap pt-5">
+    <h3 class="mb-5 h4 font-weight-bold">Yorum Yap</h3>
+    <form method="post" class="p-5 bg-light">
+        <div class="rating">
+            <input type="radio" required name="YILDIZ" value="5" id="5"><label for="5">☆</label>
+            <input type="radio" required name="YILDIZ" value="4" id="4"><label for="4">☆</label>
+            <input type="radio" required name="YILDIZ" value="3" id="3"><label for="3">☆</label>
+            <input type="radio" required name="YILDIZ" value="2" id="2"><label for="2">☆</label>
+            <input type="radio" required name="YILDIZ" value="1" id="1"><label for="1">☆</label>
+        </div>
+        @if (Session["isim"] != null)
+        {
+
+        }
+        else
+        {
+            <div class="form-group">
+                <label for="name">Ad-Soyad *</label>
+                <input type="text" class="form-control" id="name" name="ADSOYAD" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-Posta *</label>
+                <input type="email" class="form-control" id="email" name="MAIL" required>
+            </div>
+        }
+        <div class="form-group">
+            <label for="website" hidden>ID</label>
+            <input type="text" hidden class="form-control" id="subject" name="HABERID" value="@ViewBag.blogid" required>
+        </div>
+
+        <div class="form-group">
+            <label for="message">Yorum *</label>
+            <textarea id="message" cols="30" rows="10" class="form-control" name="YORUM" required></textarea>
+        </div>
+        <input type="text" hidden class="form-control" id="subject" name="robot1" value="@ViewBag.robot" required>
+        <div class="form-group">
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="col-md-4 robotkopyaengel single-day-regular" style="height: 50px; padding-top:0px; color: black; text-align: center; background-color: darkgrey; font-size: 35px; ">
+                    @ViewBag.robot
+                </div>
+                <div class="col-md-8">
+                    <input type="text" class="form-control" id="subject" placeholder="Doğrulama Metnini Giriniz" name="robot2" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group" style="text-align:center;">
+            @if (Session["isim"] != null)
+            {
+                <button type="submit" class="btn py-3 px-4 btn-primary">Gönder</button>
+            }
+            else
+            {
+                <button type="submit" disabled class="btn py-3 px-4 btn-dark">Gönder</button>
+                <h6>Yorum yapabilmeniz için üye olmanız veya giriş yapmanız gerekir.</h6>
+            }
+
+            @if (TempData["partialyorumyapildi"] != null)
+            {
+                <h6 style="color:greenyellow;">Yorumunuz Yapıldı</h6>
+            }
+
+            @if (TempData["hata"] != null)
+            {
+                <h6 style="color:orangered;">Doğrulama Hatası</h6>
+            }
+        </div>
+
+    </form>
+</div>

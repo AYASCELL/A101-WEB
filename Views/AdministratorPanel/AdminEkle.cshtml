@@ -1,0 +1,247 @@
+﻿@model A101_WEB.Models.TBLADMIN
+@{
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>A101 Admin - Hesap Aç</title>
+    <!-- loader-->
+    <link href="~/adminpanel/assets/css/pace.min.css" rel="stylesheet" />
+    <script src="~/adminpanel/assets/js/pace.min.js"></script>
+    <!--favicon-->
+    <link rel="icon" href="~/adminpanel/assets/images/favicon.ico" type="image/x-icon">
+    <!-- Bootstrap core CSS-->
+    <link href="~/adminpanel/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- animate CSS-->
+    <link href="~/adminpanel/assets/css/animate.css" rel="stylesheet" type="text/css" />
+    <!-- Icons CSS-->
+    <link href="~/adminpanel/assets/css/icons.css" rel="stylesheet" type="text/css" />
+    <!-- Custom Style-->
+    <link href="~/adminpanel/assets/css/app-style.css" rel="stylesheet" />
+
+
+</head>
+
+<body class="bg-theme bg-theme1">
+
+    <!-- start loader -->
+    <div id="pageloader-overlay" class="visible incoming"><div class="loader-wrapper-outer"><div class="loader-wrapper-inner"><div class="loader"></div></div></div></div>
+    <!-- end loader -->
+    <!-- Start wrapper-->
+    <div id="wrapper">
+
+        <div class="card card-authentication1 mx-auto my-4">
+            <div class="card-body">
+                <div class="card-content p-2">
+                    <div class="text-center">
+                        <img src="~/element/A101_logo.svgs.png" width="150px;" alt="logo icon">
+                    </div>
+                    <div class="card-title text-uppercase text-center py-3">Hesap Aç</div>
+                    <!-- <form id="formAuthentication" method="POST">-->
+                    @using (Html.BeginForm("AdminEkle", "AdministratorPanel", FormMethod.Post))
+                    {
+                        <div class="form-group">
+                            @Html.Label("Ad Soyad*")
+                            <div class="position-relative has-icon-right">
+                                @Html.TextBoxFor(x => x.ADSOYAD, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.ADSOYAD, "", new { @style = "color:red" })
+                                <div class="form-control-position">
+                                    <i class="icon-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Kullanıcı Adı*")
+                            <div class="position-relative has-icon-right">
+
+                                @Html.TextBoxFor(x => x.KULLANICIADI, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.KULLANICIADI, "", new { @style = "color:red" })
+                                <div class="form-control-position">
+                                    <i class="icon-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("E-Posta")
+                            <div class="position-relative has-icon-right">
+                                <input type="email" id="exampleInputEmailId" required name="EMAIL" class="form-control input-shadow">
+
+                                <div class="form-control-position">
+                                    <i class="icon-envelope-open"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.Label("Parola*")
+                            <div class="position-relative has-icon-right">
+                                <input type="password" id="exampleInputPassword" required name="SIFRE" class="form-control input-shadow">
+                                <div class="form-control-position">
+                                    <i class="icon-lock"></i>
+                                </div>
+                            </div>
+                        </div> <br />
+
+                        <div class="form-group">
+                            <div class="icheck-material-white">
+                                <input type="checkbox" id="user-checkbox" checked="" />
+                                <label for="user-checkbox">Ben Robot Değilim</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-light btn-block waves-effect waves-light">Hesap Aç</button>
+                        <div class="text-center mt-3"></div>
+                    }
+                    <!--</form>-->
+                </div>
+            </div>
+            <div class="card-footer text-center py-3">
+                <a href="/AdministratorPanel/Index" class="btn btn-light btn-block waves-effect waves-light">Ana Sayfa</a>
+            </div>
+        </div>
+
+        <div style="margin-left:15px; margin-right:15px;" class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Admin
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <a href="/Admin/YeniYazi" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-flush-spacing">
+                            <tr>
+                                <td>ID</td>
+                                <td>AD/SOYAD</td>
+                                <td>KULLANICI ADI</td>
+                                <td>SIFRE</td>
+                                <td>EMAIL</td>
+                                <td>Erişim İzni</td>
+                                <td>SİL</td>
+                            </tr>
+                            @foreach (var x in ViewBag.adm)
+                            {
+                                <tr>
+                                    <td>@x.ID</td>
+                                    <td>@x.ADSOYAD</td>
+                                    <td>@x.KULLANICIADI</td>
+                                    <td>@x.SIFRE</td>
+                                    <td>@x.EMAIL</td>
+                                    <td>
+                                        @if (x.DURUM == true)
+                                        {
+                                            <a href="/AdministratorPanel/AdminGosterGizle/@x.ID" type="button" class="btn rounded-pill btn-outline-success">Evet</a>
+                                        }
+                                        else
+                                        {
+                                            <a href="/AdministratorPanel/AdminGosterGizle/@x.ID" type="button" class="btn rounded-pill btn-outline-danger">Hayır</a>
+                                        }
+                                    </td>
+                                    <td><a href="/AdministratorPanel/AdminSil/@x.ID" class="btn btn-danger">Sil</a></td>
+                                </tr>
+                            }
+
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        @if (TempData["adminsil"] != null)
+        {
+
+            <script>
+                Swal.fire({
+                    title: "Admin Silindi",
+                    icon: "success",
+                    draggable: true
+                });</script>
+        }
+        @if (TempData["admin"] != null)
+        {
+
+            <script>
+                Swal.fire({
+                    title: "Admin Eklendi",
+                    icon: "success",
+                    draggable: true
+                });</script>
+        }
+        @if (TempData["g"] != null)
+        {
+
+            <script>
+                Swal.fire({
+                    title: "Admin Düzenlendi",
+                    icon: "success",
+                    draggable: true
+                });</script>
+        }
+
+        <!--Start Back To Top Button-->
+        <a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+        <!--End Back To Top Button-->
+        <!--start color switcher-->
+        <div class="right-sidebar">
+            <div class="switcher-icon">
+                <i class="zmdi zmdi-settings zmdi-hc-spin"></i>
+            </div>
+            <div class="right-sidebar-content">
+
+                <p class="mb-0">Gaussion Texture</p>
+                <hr>
+
+                <ul class="switcher">
+                    <li id="theme1"></li>
+                    <li id="theme2"></li>
+                    <li id="theme3"></li>
+                    <li id="theme4"></li>
+                    <li id="theme5"></li>
+                    <li id="theme6"></li>
+                </ul>
+
+                <p class="mb-0">Gradient Background</p>
+                <hr>
+
+                <ul class="switcher">
+                    <li id="theme7"></li>
+                    <li id="theme8"></li>
+                    <li id="theme9"></li>
+                    <li id="theme10"></li>
+                    <li id="theme11"></li>
+                    <li id="theme12"></li>
+                    <li id="theme13"></li>
+                    <li id="theme14"></li>
+                    <li id="theme15"></li>
+                </ul>
+
+            </div>
+        </div>
+        <!--end color switcher-->
+
+    </div><!--wrapper-->
+    <!-- Bootstrap core JavaScript-->
+    <script src="~/adminpanel/assets/js/jquery.min.js"></script>
+    <script src="~/adminpanel/assets/js/popper.min.js"></script>
+    <script src="~/adminpanel/assets/js/bootstrap.min.js"></script>
+
+    <!-- sidebar-menu js -->
+    <script src="~/adminpanel/assets/js/sidebar-menu.js"></script>
+
+    <!-- Custom scripts -->
+    <script src="~/adminpanel/assets/js/app-script.js"></script>
+
+</body>
+</html>

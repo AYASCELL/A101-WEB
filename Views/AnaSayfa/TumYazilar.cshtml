@@ -1,0 +1,143 @@
+﻿@using A101_WEB.Models
+@using PagedList.Mvc;
+@model PagedList.IPagedList<TBLYAZI>
+@{
+    ViewBag.Title = "TumYazilar";
+    Layout = "~/Views/Shared/AnaSayfaLayout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Ürünlerimiz</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/a101/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="~/a101/css/animate.css">
+
+    <link rel="stylesheet" href="~/a101/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/a101/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/a101/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="~/a101/css/aos.css">
+
+    <link rel="stylesheet" href="~/a101/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="~/a101/css/flaticon.css">
+    <link rel="stylesheet" href="~/a101/css/icomoon.css">
+    <link rel="stylesheet" href="~/a101/css/style.css">
+
+    <link href="~/Content/PagedList.css" rel="stylesheet" />
+</head>
+<body>
+    @{
+        A101WEBEntities resim = new A101WEBEntities();
+        var resimyolu = resim.TBLMENURESIM.Where(x => x.ID == 4).FirstOrDefault().RESIM;
+    }
+
+    <!-- END nav -->
+    @{
+        A101WEBEntities db = new A101WEBEntities();
+    }
+    <section class="hero-wrap hero-wrap-2" style="background-image: url('../MenuResimler/@resimyolu'); ">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 ftco-animate text-center">
+                    <h1 class="mb-2 bread">Ürünlerimiz</h1>
+                    <!--  <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Blog <i class="ion-ios-arrow-forward"></i></span></p>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row">
+
+                @foreach (var x in Model)
+                {
+                    <div class="col-md-6 col-lg-4 ftco-animate">
+                        <div class="blog-entry">
+                            <a href="blog-single.html" class="block-20 d-flex align-items-end" style="background-image: url('../Resimler/@x.RESIM');">
+                                <div class="meta-date text-center p-2">
+                                    <span class="day">@x.TARIH.Value.ToString("dd")</span>
+                                    <span class="mos">@x.TARIH.Value.ToString("MMMM")</span>
+                                    <span class="yr">@x.TARIH.Value.ToString("yyyy")</span>
+                                </div>
+                            </a>
+                            <div class="text border border-top-0 p-4">
+                                <h3 class="heading"><a href="#">@x.BASLIK</a></h3>
+                                @if (x.OZET.Length > 100)
+                                {
+                                    <p>@x.OZET.Substring(0, 100)...</p>
+                                }
+                                else
+                                {
+                                    <p>@x.OZET</p>
+                                }
+
+                                <div style="color:orange; font-size:20px;" class="mr-2">@x.FIYAT.ToString() ₺</div>
+                                <div class="d-flex align-items-center mt-4">
+                                    <p class="mb-0"><a href="/Urunler/UrunlerDetay/@x.YAZIID" class="btn btn-primary">Daha Fazla <span class="ion-ios-arrow-round-forward"></span></a></p>
+                                    <p class="ml-auto mb-0">
+                                        <a href="#" class="mr-2">@x.YAZAR</a>
+                                        <a href="#" class="meta-chat"><span class="icon-chat"></span> @db.TBLYORUM.Where(y => y.YAZIID == x.YAZIID && y.KUDURUM != false).Count()</a>
+                                        <a href="#" class="meta-chat"><span class="icon-eye"></span> @x.GORUNTULEME</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                @Html.PagedListPager((PagedList.IPagedList)Model, urunlersayfa => Url.Action("TumYazilar", new { urunlersayfa }))
+
+            </div><a href="/AnaSayfa/TumYazilarT" class="btn btn-outline-primary">Tümü</a>
+            <!--     <div class="row mt-5">
+                <div class="col text-center">
+                    <div class="block-27">
+                        <ul>
+                            <li><a href="#">&lt;</a></li>
+                            <li class="active"><span>1</span></li>
+                            <li><a href="#">2</a></li>
+                            <li><a href="#">3</a></li>
+                            <li><a href="#">4</a></li>
+                            <li><a href="#">5</a></li>
+                            <li><a href="#">&gt;</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>-->
+        </div>
+    </section>
+
+
+
+
+
+    <!-- loader
+        <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" /><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00" /></svg></div>
+    -->
+
+    <script src="~/a101/js/jquery.min.js"></script>
+    <script src="~/a101/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="~/a101/js/popper.min.js"></script>
+    <script src="~/a101/js/bootstrap.min.js"></script>
+    <script src="~/a101/js/jquery.easing.1.3.js"></script>
+    <script src="~/a101/js/jquery.waypoints.min.js"></script>
+    <script src="~/a101/js/jquery.stellar.min.js"></script>
+    <script src="~/a101/js/owl.carousel.min.js"></script>
+    <script src="~/a101/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/a101/js/aos.js"></script>
+    <script src="~/a101/js/jquery.animateNumber.min.js"></script>
+    <script src="~/a101/js/scrollax.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="~/a101/js/google-map.js"></script>
+    <script src="~/a101/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+﻿<div class="sidebar-box ftco-animate">
+    <h3>Sosyal Medya</h3>
+    <div class="block-21 mb-4 d-flex">
+        <aside class="single_sidebar_widget ads_widget">
+            <!--hreften sonrası istediğin kullanıcının linkini yapıştır-->
+            <iframe src="https://www.facebook.com/v18.0/plugins/
+page.php?href=https://www.facebook.com/a101iletisim/facebook&show_posts=true"
+                    frameborder="0"
+                    allowtransparency="true"
+                    allowfullscreen="true"
+                    scrolling="no"
+                    allow="encrypted-media"
+                    @*width="500px"*@
+                    height="500px"
+                    style="border:none;visibility:visible">
+            </iframe>
+            <meta property="og:url"
+                  content="https://www.your-domain.com/yourpage.html" />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content="Your
+Website Title" />
+            <meta property="og:description"
+                  content="Your description" />
+            <meta property="og:image"
+                  content="https://www.yourdomain.com/path/image.jpg" />
+            <!-- Load Facebook SDK for JavaScript -->
+            <div id="fb-root"></div>
+            <script>
+                (function (d, s, id) {
+                    var js, fjs =
+                        d.getElementsByTagName(s)[0];
+                    if (d.getElementById(id)) return;
+                    js = d.createElement(s); js.id = id;
+                    js.src =
+                        "https://connect.facebook.net/en_US/sdk.js#x
+                    fbml = 1 & version=v3.0";
+                    fjs.parentNode.insertBefore(js,
+                        fjs);
+                }(document, 'script', 'facebookjssdk'));</script>
+            <!-- Your share button code -->
+            <br />
+
+
+            <div class="row col-md-2">
+                <div class="col">
+                    <div class="fb-share-button"
+                         data-href="https://www.yourdomain.com/your-page.html"></div>
+                    <a class="a2a_button_facebook" dataa2a-follow="AddToAny"></a>
+                </div>
+                <div class="col">
+                    <script async
+                            src="https://platform.twitter.com/widgets.js
+" charset="utf-8"></script>
+                    <a class="twitter-share-button"
+                       href="https://twitter.com/intent/tweet"
+                       data-size="large"
+                       data-text="custom share text"
+                       dataurl="https://dev.twitter.com/web/tweetbutton"
+                       data-hashtags="example,demo"
+                       data-via="twitterdev"
+                       datarelated="twitterapi,twitter">
+                        Tweet
+                    </a>
+                    <script>
+                        twttr.widgets.createShareButton(
+
+                            "https:\/\/dev.twitter.com\/web\/tweetbutton",
+
+                            document.getElementById("tweet-container"),
+                            {
+                                size: "large",
+                                text: "custom share
+text",
+                                                                         hashtags:
+                                "example,demo",
+                                via: "twitterdev",
+                                related:
+                                    "twitterapi,twitter"
+                            }
+                        );
+                    </script>
+                </div>
+            </div>
+            <div class="br"></div>
+        </aside>
+    </div>
+    
+</div>
+

@@ -1,0 +1,931 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="A101WEBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TBLADMIN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="200" />
+          <Property Name="EMAIL" Type="nvarchar" MaxLength="100" />
+          <Property Name="KULLANICIADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SIFRE" Type="nvarchar" MaxLength="50" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLANASAYFA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KUCUKBASLIK" Type="nvarchar" MaxLength="500" />
+          <Property Name="BUYUKBASLIK" Type="nvarchar" MaxLength="500" />
+          <Property Name="HAKKIMDAYAZI" Type="nvarchar(max)" />
+          <Property Name="RESIMYAZI1" Type="nvarchar" MaxLength="100" />
+          <Property Name="RESIMYAZI2" Type="nvarchar" MaxLength="100" />
+          <Property Name="LOGO" Type="nvarchar" MaxLength="500" />
+          <Property Name="ADRES" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TELEFON" Type="nvarchar" MaxLength="50" />
+          <Property Name="EPOSTA" Type="nvarchar" MaxLength="200" />
+          <Property Name="RESIM" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBLANASAYFAGALERI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ANASAYFAGORSEL" Type="nvarchar(max)" />
+          <Property Name="GORSELYAZI" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TBLHABER">
+          <Key>
+            <PropertyRef Name="HABERID" />
+          </Key>
+          <Property Name="HABERID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RESIM" Type="nvarchar" MaxLength="500" />
+          <Property Name="BASLIK" Type="nvarchar" MaxLength="500" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="OZET" Type="nvarchar" MaxLength="1000" />
+          <Property Name="BEGENI" Type="int" />
+          <Property Name="YAZAR" Type="nvarchar" MaxLength="200" />
+          <Property Name="ACIKLAMA" Type="nvarchar(max)" />
+          <Property Name="GORUNTULEME" Type="int" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLHABERRESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RESIM" Type="nvarchar" MaxLength="500" />
+          <Property Name="HABERID" Type="int" />
+          <Property Name="BASLIK" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TBLHABERYORUM">
+          <Key>
+            <PropertyRef Name="HABERYORUMID" />
+          </Key>
+          <Property Name="HABERYORUMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="100" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="YORUM" Type="nvarchar" MaxLength="1000" />
+          <Property Name="HABERID" Type="int" />
+          <Property Name="YILDIZ" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="KUDURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLILETISIM">
+          <Key>
+            <PropertyRef Name="ILETISIMID" />
+          </Key>
+          <Property Name="ILETISIMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="100" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="YORUM" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TELEFON" Type="nvarchar" MaxLength="13" />
+          <Property Name="KONU" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="TBLMENURESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RESIM" Type="nvarchar(max)" />
+          <Property Name="BASLIK" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERID" />
+          </Key>
+          <Property Name="PERID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="500" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="GOREVI" Type="nvarchar" MaxLength="200" />
+          <Property Name="RESIM" Type="nvarchar(max)" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="OZGECMIS" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBLSUBELER">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SUBEADI" Type="nvarchar" MaxLength="500" />
+          <Property Name="ADRES" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBLUYELER">
+          <Key>
+            <PropertyRef Name="UYEID" />
+          </Key>
+          <Property Name="UYEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="200" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="100" />
+          <Property Name="KULLANICIADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SIFRE" Type="nvarchar" MaxLength="50" />
+          <Property Name="SEHIR" Type="nvarchar" MaxLength="50" />
+          <Property Name="CINSIYET" Type="char" MaxLength="1" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLYAZI">
+          <Key>
+            <PropertyRef Name="YAZIID" />
+          </Key>
+          <Property Name="YAZIID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RESIM" Type="nvarchar" MaxLength="500" />
+          <Property Name="BASLIK" Type="nvarchar" MaxLength="500" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="OZET" Type="nvarchar" MaxLength="1000" />
+          <Property Name="BEGENI" Type="int" />
+          <Property Name="KATEGORI" Type="nvarchar" MaxLength="100" />
+          <Property Name="YAZAR" Type="nvarchar" MaxLength="200" />
+          <Property Name="ACIKLAMA" Type="nvarchar(max)" />
+          <Property Name="GORUNTULEME" Type="int" />
+          <Property Name="FIYAT" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLYAZIRESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RESIM" Type="nvarchar" MaxLength="500" />
+          <Property Name="YAZIID" Type="int" />
+          <Property Name="BASLIK" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TBLYONETIMKURULU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="500" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="UNVAN" Type="nvarchar" MaxLength="500" />
+          <Property Name="RESIM" Type="nvarchar(max)" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="OZGECMIS" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="TBLYORUM">
+          <Key>
+            <PropertyRef Name="YORUMID" />
+          </Key>
+          <Property Name="YORUMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="100" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="YORUM" Type="nvarchar" MaxLength="1000" />
+          <Property Name="YAZIID" Type="int" />
+          <Property Name="YILDIZ" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="KUDURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLZIYARETYORUM">
+          <Key>
+            <PropertyRef Name="ZIYARETYORUMID" />
+          </Key>
+          <Property Name="ZIYARETYORUMID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ADSOYAD" Type="nvarchar" MaxLength="100" />
+          <Property Name="MAIL" Type="nvarchar" MaxLength="200" />
+          <Property Name="YORUM" Type="nvarchar" MaxLength="1000" />
+          <Property Name="YILDIZ" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <Association Name="FK_TBLHABERRESIM_TBLHABER">
+          <End Role="TBLHABER" Type="Self.TBLHABER" Multiplicity="0..1" />
+          <End Role="TBLHABERRESIM" Type="Self.TBLHABERRESIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLHABER">
+              <PropertyRef Name="HABERID" />
+            </Principal>
+            <Dependent Role="TBLHABERRESIM">
+              <PropertyRef Name="HABERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLHABERYORUM_TBLHABER">
+          <End Role="TBLHABER" Type="Self.TBLHABER" Multiplicity="0..1" />
+          <End Role="TBLHABERYORUM" Type="Self.TBLHABERYORUM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLHABER">
+              <PropertyRef Name="HABERID" />
+            </Principal>
+            <Dependent Role="TBLHABERYORUM">
+              <PropertyRef Name="HABERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLYAZIRESIM_TBLYAZI">
+          <End Role="TBLYAZI" Type="Self.TBLYAZI" Multiplicity="0..1" />
+          <End Role="TBLYAZIRESIM" Type="Self.TBLYAZIRESIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLYAZI">
+              <PropertyRef Name="YAZIID" />
+            </Principal>
+            <Dependent Role="TBLYAZIRESIM">
+              <PropertyRef Name="YAZIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLYORUM_TBLYAZI">
+          <End Role="TBLYAZI" Type="Self.TBLYAZI" Multiplicity="0..1" />
+          <End Role="TBLYORUM" Type="Self.TBLYORUM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLYAZI">
+              <PropertyRef Name="YAZIID" />
+            </Principal>
+            <Dependent Role="TBLYORUM">
+              <PropertyRef Name="YAZIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="A101WEBModelStoreContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLADMIN" EntityType="Self.TBLADMIN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLANASAYFA" EntityType="Self.TBLANASAYFA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLANASAYFAGALERI" EntityType="Self.TBLANASAYFAGALERI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLHABER" EntityType="Self.TBLHABER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLHABERRESIM" EntityType="Self.TBLHABERRESIM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLHABERYORUM" EntityType="Self.TBLHABERYORUM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLILETISIM" EntityType="Self.TBLILETISIM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMENURESIM" EntityType="Self.TBLMENURESIM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSONEL" EntityType="Self.TBLPERSONEL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSUBELER" EntityType="Self.TBLSUBELER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLUYELER" EntityType="Self.TBLUYELER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLYAZI" EntityType="Self.TBLYAZI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLYAZIRESIM" EntityType="Self.TBLYAZIRESIM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLYONETIMKURULU" EntityType="Self.TBLYONETIMKURULU" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLYORUM" EntityType="Self.TBLYORUM" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLZIYARETYORUM" EntityType="Self.TBLZIYARETYORUM" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_TBLHABERRESIM_TBLHABER" Association="Self.FK_TBLHABERRESIM_TBLHABER">
+            <End Role="TBLHABER" EntitySet="TBLHABER" />
+            <End Role="TBLHABERRESIM" EntitySet="TBLHABERRESIM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLHABERYORUM_TBLHABER" Association="Self.FK_TBLHABERYORUM_TBLHABER">
+            <End Role="TBLHABER" EntitySet="TBLHABER" />
+            <End Role="TBLHABERYORUM" EntitySet="TBLHABERYORUM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLYAZIRESIM_TBLYAZI" Association="Self.FK_TBLYAZIRESIM_TBLYAZI">
+            <End Role="TBLYAZI" EntitySet="TBLYAZI" />
+            <End Role="TBLYAZIRESIM" EntitySet="TBLYAZIRESIM" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLYORUM_TBLYAZI" Association="Self.FK_TBLYORUM_TBLYAZI">
+            <End Role="TBLYAZI" EntitySet="TBLYAZI" />
+            <End Role="TBLYORUM" EntitySet="TBLYORUM" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="A101WEBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TBLYAZI">
+          <Key>
+            <PropertyRef Name="YAZIID" />
+          </Key>
+          <Property Name="YAZIID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESIM" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="OZET" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="BEGENI" Type="Int32" />
+          <Property Name="KATEGORI" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="YAZAR" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GORUNTULEME" Type="Int32" />
+          <NavigationProperty Name="TBLYAZIRESIM" Relationship="Self.FK_TBLYAZIRESIM_TBLYAZI" FromRole="TBLYAZI" ToRole="TBLYAZIRESIM" />
+          <Property Name="FIYAT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLYORUM" Relationship="A101WEBModel.FK_TBLYORUM_TBLYAZI" FromRole="TBLYAZI" ToRole="TBLYORUM" />
+        </EntityType>
+        <EntityType Name="TBLYAZIRESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESIM" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="YAZIID" Type="Int32" />
+          <Property Name="BASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBLYAZI" Relationship="Self.FK_TBLYAZIRESIM_TBLYAZI" FromRole="TBLYAZIRESIM" ToRole="TBLYAZI" />
+        </EntityType>
+        <Association Name="FK_TBLYAZIRESIM_TBLYAZI">
+          <End Role="TBLYAZI" Type="Self.TBLYAZI" Multiplicity="0..1" />
+          <End Role="TBLYAZIRESIM" Type="Self.TBLYAZIRESIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLYAZI">
+              <PropertyRef Name="YAZIID" />
+            </Principal>
+            <Dependent Role="TBLYAZIRESIM">
+              <PropertyRef Name="YAZIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="A101WEBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="TBLYAZI" EntityType="Self.TBLYAZI" />
+          <EntitySet Name="TBLYAZIRESIM" EntityType="Self.TBLYAZIRESIM" />
+          <AssociationSet Name="FK_TBLYAZIRESIM_TBLYAZI" Association="Self.FK_TBLYAZIRESIM_TBLYAZI">
+            <End Role="TBLYAZI" EntitySet="TBLYAZI" />
+            <End Role="TBLYAZIRESIM" EntitySet="TBLYAZIRESIM" />
+          </AssociationSet>
+          <EntitySet Name="TBLANASAYFA" EntityType="A101WEBModel.TBLANASAYFA" />
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(A101WEBModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(A101WEBModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <EntitySet Name="TBLSUBELER" EntityType="A101WEBModel.TBLSUBELER" />
+          <EntitySet Name="TBLYONETIMKURULU" EntityType="A101WEBModel.TBLYONETIMKURULU" />
+          <EntitySet Name="TBLHABER" EntityType="A101WEBModel.TBLHABER" />
+          <EntitySet Name="TBLHABERYORUM" EntityType="A101WEBModel.TBLHABERYORUM" />
+          <AssociationSet Name="FK_TBLHABERYORUM_TBLHABER" Association="A101WEBModel.FK_TBLHABERYORUM_TBLHABER">
+            <End Role="TBLHABER" EntitySet="TBLHABER" />
+            <End Role="TBLHABERYORUM" EntitySet="TBLHABERYORUM" />
+          </AssociationSet>
+          <EntitySet Name="TBLPERSONEL" EntityType="A101WEBModel.TBLPERSONEL" />
+          <EntitySet Name="TBLADMIN" EntityType="A101WEBModel.TBLADMIN" />
+          <EntitySet Name="TBLYORUM" EntityType="A101WEBModel.TBLYORUM" />
+          <AssociationSet Name="FK_TBLYORUM_TBLYAZI" Association="A101WEBModel.FK_TBLYORUM_TBLYAZI">
+            <End Role="TBLYAZI" EntitySet="TBLYAZI" />
+            <End Role="TBLYORUM" EntitySet="TBLYORUM" />
+          </AssociationSet>
+          <EntitySet Name="TBLZIYARETYORUM" EntityType="A101WEBModel.TBLZIYARETYORUM" />
+          <EntitySet Name="TBLHABERRESIM" EntityType="A101WEBModel.TBLHABERRESIM" />
+          <AssociationSet Name="FK_TBLHABERRESIM_TBLHABER" Association="A101WEBModel.FK_TBLHABERRESIM_TBLHABER">
+            <End Role="TBLHABER" EntitySet="TBLHABER" />
+            <End Role="TBLHABERRESIM" EntitySet="TBLHABERRESIM" />
+          </AssociationSet>
+          <EntitySet Name="TBLUYELER" EntityType="A101WEBModel.TBLUYELER" />
+          <EntitySet Name="TBLILETISIM" EntityType="A101WEBModel.TBLILETISIM" />
+          <EntitySet Name="TBLANASAYFAGALERI" EntityType="A101WEBModel.TBLANASAYFAGALERI" />
+          <EntitySet Name="TBLMENURESIM" EntityType="A101WEBModel.TBLMENURESIM" />
+        </EntityContainer>
+        <EntityType Name="TBLANASAYFA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KUCUKBASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BUYUKBASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HAKKIMDAYAZI" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RESIMYAZI1" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RESIMYAZI2" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LOGO" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ADRES" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TELEFON" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EPOSTA" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RESIM" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <EntityType Name="TBLSUBELER">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SUBEADI" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ADRES" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLYONETIMKURULU">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="UNVAN" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="RESIM" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="OZGECMIS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLHABER">
+          <Key>
+            <PropertyRef Name="HABERID" />
+          </Key>
+          <Property Name="HABERID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESIM" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="OZET" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="BEGENI" Type="Int32" />
+          <Property Name="YAZAR" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GORUNTULEME" Type="Int32" />
+          <NavigationProperty Name="TBLHABERYORUM" Relationship="A101WEBModel.FK_TBLHABERYORUM_TBLHABER" FromRole="TBLHABER" ToRole="TBLHABERYORUM" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLHABERRESIM" Relationship="A101WEBModel.FK_TBLHABERRESIM_TBLHABER" FromRole="TBLHABER" ToRole="TBLHABERRESIM" />
+        </EntityType>
+        <EntityType Name="TBLHABERYORUM">
+          <Key>
+            <PropertyRef Name="HABERYORUMID" />
+          </Key>
+          <Property Name="HABERYORUMID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="YORUM" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="HABERID" Type="Int32" />
+          <Property Name="YILDIZ" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="TBLHABER" Relationship="A101WEBModel.FK_TBLHABERYORUM_TBLHABER" FromRole="TBLHABERYORUM" ToRole="TBLHABER" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="KUDURUM" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK_TBLHABERYORUM_TBLHABER">
+          <End Type="A101WEBModel.TBLHABER" Role="TBLHABER" Multiplicity="0..1" />
+          <End Type="A101WEBModel.TBLHABERYORUM" Role="TBLHABERYORUM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLHABER">
+              <PropertyRef Name="HABERID" />
+            </Principal>
+            <Dependent Role="TBLHABERYORUM">
+              <PropertyRef Name="HABERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERID" />
+          </Key>
+          <Property Name="PERID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="GOREVI" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RESIM" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="OZGECMIS" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLADMIN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="EMAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="KULLANICIADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SIFRE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="TBLYORUM">
+          <Key>
+            <PropertyRef Name="YORUMID" />
+          </Key>
+          <Property Name="YORUMID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="YORUM" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="YAZIID" Type="Int32" />
+          <Property Name="YILDIZ" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLYAZI" Relationship="A101WEBModel.FK_TBLYORUM_TBLYAZI" FromRole="TBLYORUM" ToRole="TBLYAZI" />
+          <Property Name="KUDURUM" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK_TBLYORUM_TBLYAZI">
+          <End Type="A101WEBModel.TBLYAZI" Role="TBLYAZI" Multiplicity="0..1" />
+          <End Type="A101WEBModel.TBLYORUM" Role="TBLYORUM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLYAZI">
+              <PropertyRef Name="YAZIID" />
+            </Principal>
+            <Dependent Role="TBLYORUM">
+              <PropertyRef Name="YAZIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLZIYARETYORUM">
+          <Key>
+            <PropertyRef Name="ZIYARETYORUMID" />
+          </Key>
+          <Property Name="ZIYARETYORUMID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="YORUM" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="YILDIZ" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="DURUM" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="TBLHABERRESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESIM" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HABERID" Type="Int32" />
+          <Property Name="BASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBLHABER" Relationship="A101WEBModel.FK_TBLHABERRESIM_TBLHABER" FromRole="TBLHABERRESIM" ToRole="TBLHABER" />
+        </EntityType>
+        <Association Name="FK_TBLHABERRESIM_TBLHABER">
+          <End Type="A101WEBModel.TBLHABER" Role="TBLHABER" Multiplicity="0..1" />
+          <End Type="A101WEBModel.TBLHABERRESIM" Role="TBLHABERRESIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLHABER">
+              <PropertyRef Name="HABERID" />
+            </Principal>
+            <Dependent Role="TBLHABERRESIM">
+              <PropertyRef Name="HABERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLUYELER">
+          <Key>
+            <PropertyRef Name="UYEID" />
+          </Key>
+          <Property Name="UYEID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="KULLANICIADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SIFRE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SEHIR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CINSIYET" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DURUM" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="TBLILETISIM">
+          <Key>
+            <PropertyRef Name="ILETISIMID" />
+          </Key>
+          <Property Name="ILETISIMID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADSOYAD" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MAIL" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="YORUM" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TELEFON" Type="String" MaxLength="13" FixedLength="false" Unicode="true" />
+          <Property Name="KONU" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLANASAYFAGALERI">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ANASAYFAGORSEL" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="GORSELYAZI" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLMENURESIM">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESIM" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BASLIK" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="A101WEBModelStoreContainer" CdmEntityContainer="A101WEBEntities">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="A101WEBModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLYAZI">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLYAZI">
+              <MappingFragment StoreEntitySet="TBLYAZI">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="FIYAT" ColumnName="FIYAT" />
+                <ScalarProperty Name="YAZIID" ColumnName="YAZIID" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="BASLIK" ColumnName="BASLIK" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="OZET" ColumnName="OZET" />
+                <ScalarProperty Name="BEGENI" ColumnName="BEGENI" />
+                <ScalarProperty Name="KATEGORI" ColumnName="KATEGORI" />
+                <ScalarProperty Name="YAZAR" ColumnName="YAZAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="GORUNTULEME" ColumnName="GORUNTULEME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLYAZIRESIM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLYAZIRESIM">
+              <MappingFragment StoreEntitySet="TBLYAZIRESIM">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="YAZIID" ColumnName="YAZIID" />
+                <ScalarProperty Name="BASLIK" ColumnName="BASLIK" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLANASAYFA">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLANASAYFA">
+              <MappingFragment StoreEntitySet="TBLANASAYFA">
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="EPOSTA" ColumnName="EPOSTA" />
+                <ScalarProperty Name="TELEFON" ColumnName="TELEFON" />
+                <ScalarProperty Name="ADRES" ColumnName="ADRES" />
+                <ScalarProperty Name="LOGO" ColumnName="LOGO" />
+                <ScalarProperty Name="RESIMYAZI2" ColumnName="RESIMYAZI2" />
+                <ScalarProperty Name="RESIMYAZI1" ColumnName="RESIMYAZI1" />
+                <ScalarProperty Name="HAKKIMDAYAZI" ColumnName="HAKKIMDAYAZI" />
+                <ScalarProperty Name="BUYUKBASLIK" ColumnName="BUYUKBASLIK" />
+                <ScalarProperty Name="KUCUKBASLIK" ColumnName="KUCUKBASLIK" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="A101WEBModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="A101WEBModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="A101WEBModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="A101WEBModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="A101WEBModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="A101WEBModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="A101WEBModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="A101WEBModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="A101WEBModel.Store.sp_upgraddiagrams" />
+          <EntitySetMapping Name="TBLSUBELER">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLSUBELER">
+              <MappingFragment StoreEntitySet="TBLSUBELER">
+                <ScalarProperty Name="ADRES" ColumnName="ADRES" />
+                <ScalarProperty Name="SUBEADI" ColumnName="SUBEADI" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLYONETIMKURULU">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLYONETIMKURULU">
+              <MappingFragment StoreEntitySet="TBLYONETIMKURULU">
+                <ScalarProperty Name="OZGECMIS" ColumnName="OZGECMIS" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="UNVAN" ColumnName="UNVAN" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLHABER">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLHABER">
+              <MappingFragment StoreEntitySet="TBLHABER">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="GORUNTULEME" ColumnName="GORUNTULEME" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="YAZAR" ColumnName="YAZAR" />
+                <ScalarProperty Name="BEGENI" ColumnName="BEGENI" />
+                <ScalarProperty Name="OZET" ColumnName="OZET" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="BASLIK" ColumnName="BASLIK" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="HABERID" ColumnName="HABERID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLHABERYORUM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLHABERYORUM">
+              <MappingFragment StoreEntitySet="TBLHABERYORUM">
+                <ScalarProperty Name="KUDURUM" ColumnName="KUDURUM" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="YILDIZ" ColumnName="YILDIZ" />
+                <ScalarProperty Name="HABERID" ColumnName="HABERID" />
+                <ScalarProperty Name="YORUM" ColumnName="YORUM" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="HABERYORUMID" ColumnName="HABERYORUMID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSONEL">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLPERSONEL">
+              <MappingFragment StoreEntitySet="TBLPERSONEL">
+                <ScalarProperty Name="OZGECMIS" ColumnName="OZGECMIS" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="GOREVI" ColumnName="GOREVI" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="PERID" ColumnName="PERID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLADMIN">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLADMIN">
+              <MappingFragment StoreEntitySet="TBLADMIN">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="SIFRE" ColumnName="SIFRE" />
+                <ScalarProperty Name="KULLANICIADI" ColumnName="KULLANICIADI" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLYORUM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLYORUM">
+              <MappingFragment StoreEntitySet="TBLYORUM">
+                <ScalarProperty Name="KUDURUM" ColumnName="KUDURUM" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="YILDIZ" ColumnName="YILDIZ" />
+                <ScalarProperty Name="YAZIID" ColumnName="YAZIID" />
+                <ScalarProperty Name="YORUM" ColumnName="YORUM" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="YORUMID" ColumnName="YORUMID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLZIYARETYORUM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLZIYARETYORUM">
+              <MappingFragment StoreEntitySet="TBLZIYARETYORUM">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="YILDIZ" ColumnName="YILDIZ" />
+                <ScalarProperty Name="YORUM" ColumnName="YORUM" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="ZIYARETYORUMID" ColumnName="ZIYARETYORUMID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLHABERRESIM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLHABERRESIM">
+              <MappingFragment StoreEntitySet="TBLHABERRESIM">
+                <ScalarProperty Name="BASLIK" ColumnName="BASLIK" />
+                <ScalarProperty Name="HABERID" ColumnName="HABERID" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLUYELER">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLUYELER">
+              <MappingFragment StoreEntitySet="TBLUYELER">
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="CINSIYET" ColumnName="CINSIYET" />
+                <ScalarProperty Name="SEHIR" ColumnName="SEHIR" />
+                <ScalarProperty Name="SIFRE" ColumnName="SIFRE" />
+                <ScalarProperty Name="KULLANICIADI" ColumnName="KULLANICIADI" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="UYEID" ColumnName="UYEID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLILETISIM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLILETISIM">
+              <MappingFragment StoreEntitySet="TBLILETISIM">
+                <ScalarProperty Name="KONU" ColumnName="KONU" />
+                <ScalarProperty Name="TELEFON" ColumnName="TELEFON" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="YORUM" ColumnName="YORUM" />
+                <ScalarProperty Name="MAIL" ColumnName="MAIL" />
+                <ScalarProperty Name="ADSOYAD" ColumnName="ADSOYAD" />
+                <ScalarProperty Name="ILETISIMID" ColumnName="ILETISIMID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLANASAYFAGALERI">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLANASAYFAGALERI">
+              <MappingFragment StoreEntitySet="TBLANASAYFAGALERI">
+                <ScalarProperty Name="GORSELYAZI" ColumnName="GORSELYAZI" />
+                <ScalarProperty Name="ANASAYFAGORSEL" ColumnName="ANASAYFAGORSEL" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMENURESIM">
+            <EntityTypeMapping TypeName="A101WEBModel.TBLMENURESIM">
+              <MappingFragment StoreEntitySet="TBLMENURESIM">
+                <ScalarProperty Name="BASLIK" ColumnName="BASLIK" />
+                <ScalarProperty Name="RESIM" ColumnName="RESIM" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

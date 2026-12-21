@@ -1,0 +1,41 @@
+﻿@model A101_WEB.Models.Email
+@{
+    Layout = null;
+}
+
+<div class="comment-form">
+    @using (Html.BeginForm("Index", "Mail", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="alert alert-danger">@TempData["Message"]</div>
+
+        <div class="form-group">
+            <label for="email">Alıcı:</label>
+            @Html.EditorFor(x => x.Alici, new { @class = "form-control" })
+            @Html.ValidationMessageFor(x => x.Alici, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label for="email">Başlık:</label>
+            @Html.EditorFor(x => x.Baslik, new { @class = "form-control" })
+            @Html.ValidationMessageFor(x => x.Baslik, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label for="email">Ad - Soyad:</label>
+            @Html.EditorFor(x => x.AdSoyad, new { @class = "form-control" })
+            @Html.ValidationMessageFor(x => x.AdSoyad, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label for="email">Mesaj:</label>
+            @Html.TextAreaFor(x => x.Icerik, new { @class = "form-control" })
+            @Html.ValidationMessageFor(x => x.Icerik, "", new { @class = "text-danger" })
+        </div>
+
+        <input type="file" name="myFiles" />
+        <button class="btn btn-success">Gönder</button>
+    }
+</div>

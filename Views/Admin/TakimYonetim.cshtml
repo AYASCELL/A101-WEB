@@ -1,0 +1,270 @@
+﻿@using A101_WEB.Models
+@model Sinifim
+@{
+    ViewBag.Title = "TakimYonetim";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@{
+    string modalisim = "z";
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    .xxx-search-container {
+        display: inline-block;
+        margin-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    .xxx-search-input {
+        padding: 5px 10px;
+        border-radius: 15px; /* Daha yuvarlak kenarlar */
+        border: 1px solid rgba(0, 0, 0, 0.2); /* Hafif saydam kenar */
+        background-color: rgba(255, 255, 255, 0.5); /* %50 saydam beyaz arka plan */
+        font-size: 14px;
+        width: 200px;
+        color: #333; /* Metin kontrastı */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+        transition: all 0.3s ease; /* Geçiş efekti */
+    }
+
+        .xxx-search-input:focus {
+            outline: none; /* Odaklanma kenarını kaldır */
+            background-color: rgba(255, 255, 255, 0.7); /* Odaklanınca biraz daha opak */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Daha belirgin gölge */
+            border-color: #007bff; /* Bootstrap mavi tonu */
+        }
+</style>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Yönetim Kurulu
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <a href="/Admin/YeniYonetim" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>
+                            </div>
+                        </div>
+                        <div class="xxx-search-container">
+                            <input type="text" class="xxx-search-input" id="xxx-searchYonetim" placeholder="Ad/Soyad veya E-Posta ara..." onkeyup="xxx_searchYonetim()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="yonetimTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>AD / SOYAD</th>
+                                    <th>RESİM</th>
+                                    <th>E-POSTA</th>
+                                    <th>ÜNVAN</th>
+                                    <th>SİL</th>
+                                    <th>GÜNCELLE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model.yonetimkurulu)
+                                {
+                                    modalisim = modalisim + x.ID;
+                                    <tr>
+                                        <td>@x.ID</td>
+                                        <td>@x.ADSOYAD</td>
+                                        <td><img src="~/YonetimKuruluResim/@x.RESIM" class="product-img" alt="product img"></td>
+                                        <td>@x.MAIL</td>
+                                        <td>@x.UNVAN</td>
+                                        <td>
+                                            <div class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Yönetim Sil", "YonetimSil", new { id = x.ID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu Yonetim kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="/Admin/YonetimGetir/@x.ID" type="button" class="btn rounded-pill btn-outline-success">Güncelle</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Personeller
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <a href="/Admin/YeniPersonel" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>
+                            </div>
+                        </div>
+                        <div class="xxx-search-container">
+                            <input type="text" class="xxx-search-input" id="xxx-searchPersonel" placeholder="Ad/Soyad veya E-Posta ara..." onkeyup="xxx_searchPersonel()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="personelTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>AD / SOYAD</th>
+                                    <th>RESİM</th>
+                                    <th>E-POSTA</th>
+                                    <th>GÖREVİ</th>
+                                    <th>SİL</th>
+                                    <th>GÜNCELLE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var pp in Model.personeltablom)
+                                {
+                                    modalisim = modalisim + pp.PERID;
+                                    <tr>
+                                        <td>@pp.PERID</td>
+                                        <td>@pp.ADSOYAD</td>
+                                        <td><img src="~/PersonelResim/@pp.RESIM" class="product-img" alt="product img"></td>
+                                        <td>@pp.MAIL</td>
+                                        <td>@pp.GOREVI</td>
+                                        <td>
+                                            <div class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Personel Sil", "PersonelSil", new { idd = pp.PERID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu Personel kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="/Admin/PersonelGetir/@pp.PERID" type="button" class="btn rounded-pill btn-outline-success">Güncelle</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+<!--var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();    // td [1] ad soyad sütunu sütuna göre td numaralandırması yapmış-->
+<script>
+    function xxx_searchYonetim() {
+        var input = document.getElementById("xxx-searchYonetim").value.toLowerCase();
+        var table = document.getElementById("yonetimTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            var ePosta = rows[i].getElementsByTagName("td")[3].textContent.toLowerCase();
+            if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+
+    function xxx_searchPersonel() {
+        var input = document.getElementById("xxx-searchPersonel").value.toLowerCase();
+        var table = document.getElementById("personelTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            var ePosta = rows[i].getElementsByTagName("td")[3].textContent.toLowerCase();
+            if (adSoyad.indexOf(input) > -1 || ePosta.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+@if (TempData["ekle"] != null)
+{
+    <script type="text/javascript">
+        toastr["success"]("Yeni Kayıt Tamamlandı!!!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["guncelle"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("Değişiklikler Kaydedildi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["sil"] != null)
+{
+    <script type="text/javascript">
+        toastr["info"]("Kaydınız Silindi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}

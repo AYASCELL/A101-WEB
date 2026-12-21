@@ -1,0 +1,405 @@
+﻿@using A101_WEB.Models
+@model Sinifim
+@{
+    ViewBag.Title = "Mesajlar";
+    Layout = "~/Views/Shared/UyeIslemLayout.cshtml";
+}
+
+@{
+    string uisim = "aa";
+}
+@{
+    string hisim = "aa";
+}
+<style>
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+
+    .custom-th, .custom-td {
+        padding: 12px;
+        border: 1px solid #ddd;
+    }
+
+
+    .custom-th {
+        background-color: #f2f2f2;
+        color: #333;
+        text-transform: uppercase;
+    }
+
+
+    .custom-td {
+        background-color: #fff;
+    }
+
+
+    .status-active {
+        background-color: green;
+        color: white;
+        border-radius: 4px;
+        padding: 5px 10px;
+    }
+
+
+    .status-banned {
+        background-color: red;
+        color: white;
+        border-radius: 4px;
+        padding: 5px 10px;
+    }
+
+
+    .status-inactive {
+        background-color: gray;
+        color: white;
+        border-radius: 4px;
+        padding: 5px 10px;
+    }
+
+
+    .status-pending {
+        background-color: orange;
+        color: white;
+        border-radius: 4px;
+        padding: 5px 10px;
+    }
+    /******************************************aşağısı toltipp yukarısı tablo için*/
+
+    .tooltip-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .tooltip {
+        background-color: #4CAF50; /* Yeşil arka plan */
+        color: white; /* Beyaz yazı */
+        border: none;
+        padding: 10px 15px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .tooltiptext {
+        visibility: hidden;
+        width: 450px; /* Tooltip genişliği */
+        background-color: black; /* Siyah arka plan */
+        color: #fff; /* Beyaz yazı */
+        text-align: center;
+        border-radius: 5px;
+        padding: 8px; /* Padding ayarlandı */
+        position: absolute;
+        z-index: 1;
+        bottom: 125%; /* Tooltip'in butonun üstünde görünmesi için */
+        left: 50%;
+        margin-left: -80px; /* Tooltip'in ortalanması için */
+        opacity: 0; /* Başlangıçta görünmez */
+        transition: opacity 0.3s; /* Geçiş efekti */
+    }
+
+    .tooltip-container:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1; /* Hover olduğunda görünür hale gelir */
+    }
+</style>
+
+<main class="w-full flex-grow p-6">
+    <h1 class="text-3xl text-black pb-6">Yorumlarım</h1>
+
+    <!-- <table class="custom-table">
+
+         <tr>
+
+             <th class="custom-th">Username</th>
+
+             <th class="custom-th">Date registered</th>
+
+             <th class="custom-th">Role</th>
+
+             <th class="custom-th">Status</th>
+
+         </tr>
+
+         <tr>
+
+             <td class="custom-td">Donna R. Folse</td>
+
+             <td class="custom-td">2012/05/06</td>
+
+             <td class="custom-td">Editor</td>
+
+             <td class="custom-td"><span class="status-active">Active</span></td>
+
+         </tr>
+
+         <tr>
+
+             <td class="custom-td">Emily F. Burns</td>
+
+             <td class="custom-td">2011/12/01</td>
+
+             <td class="custom-td">Staff</td>
+
+             <td class="custom-td"><span class="status-banned">Banned</span></td>
+
+         </tr>
+
+         <tr>
+
+             <td class="custom-td">Andrew A. Stout</td>
+
+             <td class="custom-td">2010/08/21</td>
+
+             <td class="custom-td">User</td>
+
+             <td class="custom-td"><span class="status-inactive">Inactive</span></td>
+
+         </tr>
+
+         <tr>
+
+             <td class="custom-td">Mary M. Bryan</td>
+
+             <td class="custom-td">2009/04/11</td>
+
+             <td class="custom-td">Editor</td>
+
+             <td class="custom-td"><span class="status-pending">Pending</span></td>
+
+         </tr>
+
+         <tr>
+
+             <td class="custom-td">Mary A. Lewis</td>
+
+             <td class="custom-td">2007/02/01</td>
+
+             <td class="custom-td">Staff</td>
+
+             <td class="custom-td"><span class="status-active">Active</span></td>
+
+         </tr>
+
+     </table>
+     <div class="flex flex-wrap mt-6">
+         <div class="w-full lg:w-1/2 pr-0 lg:pr-2">
+             <p class="text-xl pb-3 flex items-center">
+                 <i class="fas fa-plus mr-3"></i> Monthly Reports
+             </p>
+             <div class="p-6 bg-white">
+                 <canvas id="chartOne" width="400" height="200"></canvas>
+             </div>
+         </div>
+         <div class="w-full lg:w-1/2 pl-0 lg:pl-2 mt-12 lg:mt-0">
+             <p class="text-xl pb-3 flex items-center">
+                 <i class="fas fa-check mr-3"></i> Resolved Reports
+             </p>
+             <div class="p-6 bg-white">
+                 <canvas id="chartTwo" width="400" height="200"></canvas>
+             </div>
+         </div>
+     </div>-->
+
+    <div class="w-full mt-12">
+        <p class="text-xl pb-3 flex items-center">
+            <i class="fas fa-list mr-3"></i> Ürün Yorumlarım
+        </p>
+        <div class="bg-white overflow-auto">
+            <table class="custom-table">
+
+                <tr>
+                    <th class="custom-th">ID</th>
+                    <th class="custom-th">Ad/Soyad</th>
+                    <th class="custom-th">E-Posta</th>
+                    <th class="custom-th">Başlık</th>
+                    <th class="custom-th">Tarih</th>
+                    <th class="custom-th">Yıldız</th>
+                    <th class="custom-th">Sil</th>
+                    <th class="custom-th">Güncelle</th>
+                    <th class="custom-th">Durum</th>
+                </tr>
+                @foreach (var x in Model.yorumtablom)
+                {<!--BURASI BİR SATIR-->
+                    uisim = uisim + x.YORUMID;
+                    <tr>
+                        <td class="custom-td">@x.YORUMID</td>
+                        <td class="custom-td">@x.ADSOYAD</td>
+                        <td class="custom-td">@x.MAIL</td>
+                        <td class="custom-td">
+                            <div class="tooltip-container">
+
+                                <button class="tooltip">
+                                    @x.TBLYAZI.BASLIK
+
+                                    <span class="tooltiptext"><p style="color:orangered;">Yorumum:</p> <p>@x.YORUM</p></span>
+
+                                </button>
+
+                            </div>
+                        </td>
+
+                        <td class="custom-td">@x.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                        <td class="custom-td">
+                            @for (int i = 0; i < x.YILDIZ; i++)
+                            {
+                                <img src="~/element/doluyildiz.png" width="15px" />
+                            }
+                        </td>
+                        <td class="custom-td">
+                            <div class="status-banned">
+                                @Html.ActionLink("Sil", "UyeUrunYorumSil", new { id = x.YORUMID }, new
+                                {
+                                       @onclick = "return confirm" + "('Bu yorum kaydı silinsin mi? ');"
+                                })
+                            </div>
+                        </td>
+                        <td class="custom-td">
+                            @if (x.KUDURUM == true)
+                            {
+                                <a href="/UyeIslem/KuGosterGizle/@x.YORUMID" type="button" class="status-active">Görünür</a>
+                            }
+                            else
+                            {
+                                <a href="/UyeIslem/KuGosterGizle/@x.YORUMID" type="button" class="status-inactive">Gizli</a>
+                            }
+                        </td>
+                        <td class="custom-td">
+                            @if (x.KUDURUM == true)
+                            {
+                                <span class="status-active">Görünür</span>
+                            }
+                            else
+                            {
+                                <span class="status-inactive">Gizli</span>
+                            }
+                        </td>
+
+                    </tr>
+
+                }
+            </table>
+        </div>
+    </div>
+    <hr />
+    <div class="w-full mt-12">
+        <p class="text-xl pb-3 flex items-center">
+            <i class="fas fa-list mr-3"></i> Duyuru Yorumlarım
+        </p>
+        <div class="bg-white overflow-auto">
+            <table class="custom-table">
+
+                <tr>
+                    <th class="custom-th">ID</th>
+                    <th class="custom-th">Ad/Soyad</th>
+                    <th class="custom-th">E-Posta</th>
+                    <th class="custom-th">Başlık</th>
+                    <th class="custom-th">Tarih</th>
+                    <th class="custom-th">Yıldız</th>
+                    <th class="custom-th">Sil</th>
+                    <th class="custom-th">Güncelle</th>
+                    <th class="custom-th">Durum</th>
+                </tr>
+                @foreach (var y in Model.haberyorumtablom)
+                {<!--BURASI BİR SATIR-->
+                    hisim = hisim + y.HABERYORUMID;
+                    <tr>
+                        <td class="custom-td">@y.HABERYORUMID</td>
+                        <td class="custom-td">@y.ADSOYAD</td>
+                        <td class="custom-td">@y.MAIL</td>
+                        <td class="custom-td">
+                            <div class="tooltip-container">
+
+                                <button class="tooltip">
+                                    @if (y.TBLHABER != null)
+                                    {
+                                        @y.TBLHABER.BASLIK.ToString()
+                                    }
+                                    else
+                                    {
+
+                                        <span>Başlık mevcut değil</span>
+
+                                    }
+                                    <span class="tooltiptext"><p style="color:orangered;">Yorumum:</p> <p>@y.YORUM</p></span>
+
+                                </button>
+
+                            </div>
+                        </td>
+
+                        <td class="custom-td">@y.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                        <td class="custom-td">
+                            @for (int i = 0; i < y.YILDIZ; i++)
+                            {
+                                <img src="~/element/doluyildiz.png" width="15px" />
+                            }
+                        </td>
+                        <td class="custom-td">
+                            <div class="status-banned">
+                                @Html.ActionLink("Sil", "UyeDuyuruYorumSil", new { id = y.HABERYORUMID }, new
+                                {
+                                       @onclick = "return confirm" + "('Bu yorum kaydı silinsin mi? ');"
+                                })
+                            </div>
+                        </td>
+                        <td class="custom-td">
+                            @if (y.KUDURUM == true)
+                            {
+                                <a href="/UyeIslem/KuDuyuruGosterGizle/@y.HABERYORUMID" type="button" class="status-active">Görünür</a>
+                            }
+                            else
+                            {
+                                <a href="/UyeIslem/KuDuyuruGosterGizle/@y.HABERYORUMID" type="button" class="status-inactive">Gizli</a>
+                            }
+                        </td>
+                        <td class="custom-td">
+                            @if (y.KUDURUM == true)
+                            {
+                                <span class="status-active">Görünür</span>
+                            }
+                            else
+                            {
+                                <span class="status-inactive">Gizli</span>
+                            }
+                        </td>
+
+                    </tr>
+
+                }
+            </table>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@if (TempData["yorumsil"] != null)
+{
+
+    <script>
+        Swal.fire({
+            title: "Yorumunuz Silindi",
+            icon: "success",
+            draggable: true
+        });</script>
+}
+
+@if (TempData["duzen"] != null)
+{
+
+    <script>
+        Swal.fire({
+            title: "Yorumunuz Düzenlendi",
+            icon: "success",
+            draggable: true
+        });</script>
+}
+

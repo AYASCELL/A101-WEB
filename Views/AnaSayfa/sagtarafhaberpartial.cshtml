@@ -1,0 +1,29 @@
+﻿@using A101_WEB.Models
+@model List<TBLHABER>
+
+<div class="sidebar-box ftco-animate">
+    <h3>Duyurular</h3>
+    @foreach (var x in Model)
+    {
+        DateTime bugunTarihi = DateTime.Now;
+        DateTime habertarihi = Convert.ToDateTime(x.TARIH);
+
+        TimeSpan ts = bugunTarihi - habertarihi;
+
+        <div class="block-21 mb-4 d-flex">
+            <img class="blog-img mr-4" src="~/HaberResimler/@x.RESIM" />
+            <!--<a class="blog-img mr-4" style="background-image: url('../a101/images/');"></a>-->
+            <div class="text">
+                <h3 class="heading"><a href="/Haberler/HaberlerDetay/@x.HABERID">@x.BASLIK</a></h3>
+                <div class="meta">
+                    <div><a href="#"><span class="icon-calendar"></span> @x.TARIH.Value.ToString("dd.MMMM.yyyy")</a></div> <br />
+                    <div><a href="#"><span class="icon-person"></span> @x.YAZAR</a></div><br />
+                    <div><a href="#"><span>Beğeni:</span>  @x.BEGENI</a></div><br />
+                    <div><a href="#"> @ts.Days.ToString() gün önce</a></div><br />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

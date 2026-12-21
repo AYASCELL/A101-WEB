@@ -1,0 +1,319 @@
+﻿@model A101_WEB.Models.TBLHABER
+@{
+    ViewBag.Title = "HaberlerDetay";
+    Layout = "~/Views/Shared/AnaSayfaLayout.cshtml";
+}
+@using A101_WEB.Models
+@{
+    A101WEBEntities db = new A101WEBEntities();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Negotiate - Free Bootstrap 4 Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/a101/css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="~/a101/css/animate.css">
+
+    <link rel="stylesheet" href="~/a101/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/a101/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/a101/css/magnific-popup.css">
+
+    <link rel="stylesheet" href="~/a101/css/aos.css">
+
+    <link rel="stylesheet" href="~/a101/css/ionicons.min.css">
+
+    <link rel="stylesheet" href="~/a101/css/flaticon.css">
+    <link rel="stylesheet" href="~/a101/css/icomoon.css">
+    <link rel="stylesheet" href="~/a101/css/style.css">
+
+    <link href="~/a101/css/yazigalerisi.css" rel="stylesheet" />
+    <style>
+        .mySlides {
+            display: none;
+        }
+    </style>
+
+</head>
+<body>
+    @{
+        A101WEBEntities resim = new A101WEBEntities();
+        var resimyolu = resim.TBLMENURESIM.Where(x => x.ID == 3).FirstOrDefault().RESIM;
+    }
+    <!-- END nav -->
+
+    <section class="hero-wrap hero-wrap-2" style="background-image: url('../MenuResimler/@resimyolu'); ">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-center justify-content-center">
+                <div class="col-md-9 ftco-animate text-center">
+                    <h1 class="mb-2 bread">Duyurular</h1>
+                    <!--  <p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home <i class="ion-ios-arrow-forward"></i></a></span> <span>Blog <i class="ion-ios-arrow-forward"></i></span></p>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 ftco-animate">
+                    <!--
+                        <h2 class="mb-3">@Model.BASLIK</h2>
+                        <p></p>
+                        <p>
+                            <img src="~/a101/images/@Model.RESIM" alt="" class="img-fluid">
+                        <p>@Model.ACIKLAMA</p>  KULLANIM DIŞIIIIIIIIIIIIIIIIIIIIIIIIIII-->
+
+                    <div class="about-author d-flex p-4 bg-light">
+                        <div class="bio mr-5">
+                            <img width="2000px" src="~/HaberResimler/@Model.RESIM" alt="Image placeholder" class="img-fluid mb-4"> <!--//////////////////////////////////////////////////////////////////////////////-->
+                            </p>
+                        </div>
+                        <div class="desc">
+                            <h3>@Model.BASLIK</h3>
+                            <p>@Html.Raw(Model.ACIKLAMA)</p>
+
+
+                        </div>
+                    </div>
+
+
+
+                    <div class="pt-5 mt-5">
+                        @Html.Action("PartialDuyuruResimler", "Haberler")
+                        <hr />
+                        <!--İletişim formu buraya gelecek-->
+                        @Html.Action("PartialHaberYorumYap", "Haberler")
+                        <!--
+                        <div class="comment-form-wrap pt-5">
+                            <h3 class="mb-5 h4 font-weight-bold">Leave a comment</h3>
+                            <form action="#" class="p-5 bg-light">
+                                <div class="form-group">
+                                    <label for="name">Name *</label>
+                                    <input type="text" class="form-control" id="name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" class="form-control" id="email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website</label>
+                                    <input type="url" class="form-control" id="website">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea name="" id="message" cols="30" rows="10" class="form-control"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <input type="submit" value="Post Comment" class="btn py-3 px-4 btn-primary">
+                                </div>
+
+                            </form>
+                        </div>-->
+                        <!--yorumlar buraya gelecek-->
+                        @Html.Action("PartialHaberYorumlarList", "Haberler")
+
+
+
+                        <!--
+                        <h3 class="mb-5 h4 font-weight-bold">6 Comments</h3>
+                        <ul class="comment-list">
+
+
+                            <li class="comment">
+                                <div class="vcard bio">
+                                    <img src="~/a101/images/person_1.jpg" alt="Image placeholder">
+                                </div>
+                                <div class="comment-body">
+                                    <h3>John Doe</h3>
+                                    <div class="meta mb-2">Oct. 15, 2019 at 2:21pm</div>
+                                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Pariatur quidem laborum necessitatibus, ipsam impedit vitae autem, eum officia, fugiat saepe enim sapiente iste iure! Quam voluptas earum impedit necessitatibus, nihil?</p>
+                                    <p><a href="#" class="reply">Reply</a></p>
+                                </div>
+                            </li>
+
+
+                        </ul>-->
+                        <!-- END comment-list -->
+
+
+                    </div>
+                </div> <!-- .col-md-8 -->
+                <!--    <div class="col-lg-4 sidebar ftco-animate">
+                <div class="sidebar-box">
+                <form action="#" class="search-form">
+                    <div class="form-group">
+                        <span class="icon icon-search"></span>
+                        <input type="text" class="form-control" placeholder="Type a keyword and hit enter">
+                    </div>
+                </form>
+                 </div> -->
+
+                <div class="col-lg-4 sidebar ftco-animate">
+                    <div class="sidebar-box">
+                        <form action="#" class="search-form">
+                            <div class="form-group">
+                                <span class="icon icon-search"></span>
+                                <input type="text" class="form-control" placeholder="Ara">
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-box ftco-animate">
+                        <h4>Bilgi</h4>
+                        <div class="block-21 mb-4 d-flex">
+                            <div class="text">
+                                <div class="meta" style="font-size:50px;">
+                                    <!--BİLGİLER BURDA YAZAR BİLGİSİ ///////////////////////////////////////////////////////////////-->
+                                    <div><a style="font-size:15px;" href="#"><span class="icon-person"></span> @Model.YAZAR</a></div><br />
+                                    <div><a style="font-size:15px;" href="#"><span class="icon-calendar"></span> @Model.TARIH.Value.ToString("dd.MMMM.yyyy")</a></div> <br />
+                                    <div><a style="font-size:15px;" href="#"><span class="icon-eye"></span> @Model.GORUNTULEME Görüntülenme</a></div> <br />
+                                    <div><a style="font-size:15px;" href="#"><span class="icon-chat"></span> @db.TBLHABERYORUM.Where(x => x.HABERID == Model.HABERID).Count() Yorum</a></div><br />
+                                    <div><a style="font-size:15px;" href="#"><span class="icon-star"></span> @ViewBag.ortpuan PUAN</a></div> <br />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    @Html.Action("sagtarafhaberpartial", "AnaSayfa")
+                    @Html.Action("sagtarafyazipartial", "AnaSayfa")
+                    @Html.Action("FACECE", "Haberler")
+                    <!--
+                        <div class="sidebar-box ftco-animate">
+                            <h3>Tag Cloud</h3>
+                            <ul class="tagcloud m-0 p-0">
+                                <a href="#" class="tag-cloud-link">School</a>
+                                <a href="#" class="tag-cloud-link">Kids</a>
+                                <a href="#" class="tag-cloud-link">Nursery</a>
+                                <a href="#" class="tag-cloud-link">Daycare</a>
+                                <a href="#" class="tag-cloud-link">Care</a>
+                                <a href="#" class="tag-cloud-link">Kindergarten</a>
+                                <a href="#" class="tag-cloud-link">Teacher</a>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-box ftco-animate">
+                            <h3>Archives</h3>
+                            <ul class="categories">
+                                <li><a href="#">December 2018 <span>(30)</span></a></li>
+                                <li><a href="#">Novemmber 2018 <span>(20)</span></a></li>
+                                <li><a href="#">September 2018 <span>(6)</span></a></li>
+                                <li><a href="#">August 2018 <span>(8)</span></a></li>
+                            </ul>
+                        </div>
+
+
+                        <div class="sidebar-box ftco-animate">
+                            <h3>Paragraph</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus itaque, autem necessitatibus voluptate quod mollitia delectus aut, sunt placeat nam vero culpa sapiente consectetur similique, inventore eos fugit cupiditate numquam!</p>
+                        </div>
+                    </div> END COL -->
+                    <!--
+
+                        <div class="sidebar-box ftco-animate">
+                            <h3>Popular Articles</h3>
+                            <div class="block-21 mb-4 d-flex">
+                                <a class="blog-img mr-4" style="background-image: url(../a101/images/image_1.jpg);"></a>
+                                <div class="text">
+                                    <h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the blind texts</a></h3>
+                                    <div class="meta">
+                                        <div><a href="#"><span class="icon-calendar"></span> Oct. 15, 2019</a></div>
+                                        <div><a href="#"><span class="icon-person"></span> Dave Lewis</a></div>
+                                        <div><a href="#"><span class="icon-chat"></span> 19</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="block-21 mb-4 d-flex">
+                                <a class="blog-img mr-4" style="background-image: url(../a101/images/image_2.jpg);"></a>
+                                <div class="text">
+                                    <h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the blind texts</a></h3>
+                                    <div class="meta">
+                                        <div><a href="#"><span class="icon-calendar"></span> Oct. 15, 2019</a></div>
+                                        <div><a href="#"><span class="icon-person"></span> Dave Lewis</a></div>
+                                        <div><a href="#"><span class="icon-chat"></span> 19</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="block-21 mb-4 d-flex">
+                                <a class="blog-img mr-4" style="background-image: url(../a101/images/image_3.jpg);"></a>
+                                <div class="text">
+                                    <h3 class="heading"><a href="#">Even the all-powerful Pointing has no control about the blind texts</a></h3>
+                                    <div class="meta">
+                                        <div><a href="#"><span class="icon-calendar"></span> Oct. 15, 2019</a></div>
+                                        <div><a href="#"><span class="icon-person"></span> Dave Lewis</a></div>
+                                        <div><a href="#"><span class="icon-chat"></span> 19</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-box ftco-animate">
+                            <h3>Paragraph</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ducimus itaque, autem necessitatibus voluptate quod mollitia delectus aut, sunt placeat nam vero culpa sapiente consectetur similique, inventore eos fugit cupiditate numquam!</p>
+                        </div>
+                    </div>END COL -->
+                </div>
+            </div>
+    </section>
+
+
+
+    <!-- loader
+        <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" /><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00" /></svg></div>
+    -->
+
+    <script src="~/a101/js/jquery.min.js"></script>
+    <script src="~/a101/js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="~/a101/js/popper.min.js"></script>
+    <script src="~/a101/js/bootstrap.min.js"></script>
+    <script src="~/a101/js/jquery.easing.1.3.js"></script>
+    <script src="~/a101/js/jquery.waypoints.min.js"></script>
+    <script src="~/a101/js/jquery.stellar.min.js"></script>
+    <script src="~/a101/js/owl.carousel.min.js"></script>
+    <script src="~/a101/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/a101/js/aos.js"></script>
+    <script src="~/a101/js/jquery.animateNumber.min.js"></script>
+    <script src="~/a101/js/scrollax.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="~/a101/js/google-map.js"></script>
+    <script src="~/a101/js/main.js"></script>
+
+    @if (TempData["haberyorumyapildi"] != null)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            Swal.fire({
+                title: "Yorum Eklendi",
+                icon: "success",
+                draggable: true
+            });</script>
+    }
+
+    <script>
+        var slideIndex = 1;
+        showDivs(slideIndex);
+
+        function plusDivs(n) {
+            showDivs(slideIndex += n);
+        }
+
+        function showDivs(n) {
+            var i;
+            var x = document.getElementsByClassName("mySlides");
+            if (n > x.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = x.length }
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+            }
+            x[slideIndex - 1].style.display = "block";
+        }
+    </script>
+</body>
+</html>

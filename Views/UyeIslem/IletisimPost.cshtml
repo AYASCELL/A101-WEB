@@ -1,0 +1,75 @@
+﻿@model A101_WEB.Models.EmailUye
+@{
+    ViewBag.Title = "IletisimPost";
+    Layout = "~/Views/Shared/UyeIslemLayout.cshtml";
+}
+
+<main class="w-full flex-grow p-6">
+    <h1 class="w-full text-3xl text-black pb-6">İLETİŞİM</h1>
+
+    <div class="flex flex-wrap">
+        <div class="w-full lg:w-1/2 my-6 pr-0 lg:pr-2">
+            <p class="text-xl pb-6 flex items-center">
+                <i class="fas fa-list mr-3"></i> E-Posta Gönder
+            </p>
+            <div class="leading-loose">
+                @using (Html.BeginForm("Gonderuye", "Mail", FormMethod.Post, new { enctype = "multipart/form-data", @class = "p-10 bg-white rounded shadow-xl" }))
+                {
+
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="mt-6">
+                        <div class="alert alert-danger">@TempData["Message"]</div>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-sm text-gray-600" for="name">Başlık</label>
+                        @Html.EditorFor(x => x.Basliku, new { htmlAttributes = new { @class = "form-control w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" } })
+                        @Html.ValidationMessageFor(x => x.Basliku, "", new { @class = "text-danger" })
+                    </div>
+                    <div hidden class="mt-6">
+                        <label for="block text-sm text-gray-600" form="name">Ad/Soyad</label>
+                        <input type="text" name="UserAdiu" class="form-control w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" value="@ViewBag.UserAdi" />
+                        @ViewBag.UserAdi
+                    </div>
+                    <div class="mt-2">
+                        <label class="block text-sm text-gray-600" for="email">E-Posta</label>
+                        @Html.EditorFor(x => x.UserEmailu, new { htmlAttributes = new { @class = "form-control w-full px-5 py-1 text-gray-700 bg-gray-200 rounded", @type = "email" } })
+                        @Html.ValidationMessageFor(x => x.UserEmailu, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="mt-2">
+                        <label class=" block text-sm text-gray-600" for="message">Mesaj</label>
+                        @Html.TextAreaFor(x => x.Iceriku, new { @class = "form-control w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" })
+                        @Html.ValidationMessageFor(x => x.Iceriku, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="mt-6">
+                        <label for="email">Dosya:</label><br />
+                        <input type="file" name="myFiles" />
+                    </div>
+                    <input type="text" hidden class="form-control" id="subject" name="robot1" value="@ViewBag.robotu">
+                    <div class="mt-6">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="robotkopyaengel single-day-regular" style="height: 50px; width:200px; padding-top:0px; color: black; text-align: center; float:left; background-color: darkgrey; font-size: 35px; ">
+                                @ViewBag.robotu
+                            </div>
+                            <div style="width:400px; float:left; padding-top:5px; padding-left:20px; padding-right:0px;" class="">
+                                <input type="text" class="form-control w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" id="subject" placeholder="Doğrulama Metnini Giriniz" name="robot2">
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <br />
+                    <div class="form-group" style="text-align: center; clear: both;">
+
+                        <button type="submit" class="px-4 py-1 text-white font-light tracking-wider bg-gray-900 rounded">Gönder</button>
+
+                        @if (TempData["hata"] != null)
+                        {
+                            <h6 style="color:orangered;">Doğrulama Hatası</h6>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</main>
+

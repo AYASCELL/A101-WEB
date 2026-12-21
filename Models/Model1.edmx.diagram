@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="853f295bc57146ef84dde783c35ddec0" Name="Diagram1">
+        <EntityTypeShape EntityType="A101WEBModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLYAZI" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLYAZIRESIM" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <AssociationConnector Association="A101WEBModel.FK_TBLYAZIRESIM_TBLYAZI" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLANASAYFA" Width="1.5" PointX="5.375" PointY="3.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLSUBELER" Width="1.5" PointX="0.75" PointY="7.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLYONETIMKURULU" Width="1.625" PointX="2.75" PointY="7.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLHABER" Width="1.5" PointX="7.375" PointY="3.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLHABERYORUM" Width="1.5" PointX="10" PointY="7.125" />
+        <AssociationConnector Association="A101WEBModel.FK_TBLHABERYORUM_TBLHABER" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLPERSONEL" Width="1.5" PointX="5.375" PointY="7.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLADMIN" Width="1.5" PointX="7.375" PointY="7.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLYORUM" Width="1.5" PointX="3.125" PointY="4.125" />
+        <AssociationConnector Association="A101WEBModel.FK_TBLYORUM_TBLYAZI" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLZIYARETYORUM" Width="1.5" PointX="8.875" PointY="10.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLHABERRESIM" Width="1.5" PointX="11.625" PointY="4.125" />
+        <AssociationConnector Association="A101WEBModel.FK_TBLHABERRESIM_TBLHABER" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLUYELER" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLILETISIM" Width="1.5" PointX="1" PointY="9.875" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLANASAYFAGALERI" Width="1.5" PointX="3.75" PointY="10.5" />
+        <EntityTypeShape EntityType="A101WEBModel.TBLMENURESIM" Width="1.5" PointX="11.375" PointY="11.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

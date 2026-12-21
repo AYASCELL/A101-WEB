@@ -1,0 +1,533 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>UyelikIslemleri</title>
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Single+Day&display=swap" rel="stylesheet">
+    <!------ Include the above in your HEAD tag ---------->
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <style>
+        body {
+            display: flex;
+            height: 100vh;
+            min-height: 35rem;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+
+        .single-day-regular {
+            font-family: "Single Day", cursive;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+
+        .robotkopyaengel {
+            user-select: none; /* Metin seçimini engeller */
+        }
+
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            -webkit-transform: translate(-50%,-50%);
+            transform: translate(-50%,-50%);
+        }
+
+        .card-wrap {
+            position: relative;
+            margin: 0 auto;
+        }
+
+        @@media (min-width: 769px) {
+
+            .card-wrap {
+                max-width: 450px
+            }
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+            .card-body p {
+                font-size: 1.1rem;
+            }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+        .badge-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+            .badge-wrap a.badge {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.5rem;
+                height: 2.5rem;
+                margin: 0 .2rem;
+                padding: 0;
+                opacity: .7;
+                border-radius: 50%;
+                transition: opacity .3s ease-in;
+                font-size: 1rem;
+                color: #fff;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+                .badge-wrap a.badge:hover {
+                    opacity: 1;
+                    color: #fff;
+                }
+
+        .btn {
+            color: #fff !important;
+            width: 10em;
+            transition: all .4s;
+            border-radius: 20px;
+            border: 2px solid transparent;
+        }
+
+            .btn.btn-back {
+                position: absolute;
+                top: 0;
+                left: 0;
+                border-radius: 0;
+                width: 3rem;
+                height: 3rem;
+                font-size: 1.5rem;
+                border: 0;
+            }
+
+                .btn.btn-back:hover {
+                    border: 0 !important;
+                }
+
+        .form-control {
+            font-family: 'Handle', cursive;
+        }
+
+            .form-control::-webkit-input-placeholder {
+                font-family: 'Josefin Sans', sans-serif;
+                letter-spacing: .1em;
+                font-size: .9rem;
+            }
+
+            .form-control:-ms-input-placeholder {
+                font-family: 'Josefin Sans', sans-serif;
+                letter-spacing: .1em;
+                font-size: .9rem;
+            }
+
+            .form-control::-ms-input-placeholder {
+                font-family: 'Josefin Sans', sans-serif;
+                letter-spacing: .1em;
+                font-size: .9rem;
+            }
+
+            .form-control::placeholder {
+                font-family: 'Josefin Sans', sans-serif;
+                letter-spacing: .1em;
+                font-size: .9rem;
+            }
+
+        .card--welcome {
+            z-index: 3;
+        }
+
+            .card--welcome .card-title {
+                color: #ee9ca7;
+            }
+
+            .card--welcome .btn-wrap {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .card--welcome .btn {
+                color: #fff;
+                transition: all .3s;
+            }
+
+                .card--welcome .btn:hover {
+                    background-color: rgba(238,156,167,.25);
+                    font-weight: bold;
+                }
+
+            .card--welcome .btn-register {
+                margin-bottom: .8em;
+                background-color: #ee9ca7;
+            }
+
+                .card--welcome .btn-register:hover {
+                    color: #ee9ca7;
+                }
+
+            .card--welcome .btn-login {
+                background-color: #a7bfe8;
+            }
+
+        .card--register .card-title {
+            color: #ee9ca7;
+        }
+
+        .card--register .badge {
+            background-color: #ee9ca7;
+        }
+
+        .card--register .btn {
+            background-color: #ee9ca7;
+        }
+
+            .card--register .btn:hover {
+                background-color: #fff;
+                color: #ee9ca7 !important;
+                font-weight: bold;
+                border: 2px solid rgba(238,156,167,.25);
+            }
+
+            .card--register .btn:focus {
+                box-shadow: 0 0 0 0.2rem rgba(238,156,167,.25);
+            }
+
+        .card--register .form-control {
+            color: #ee9ca7;
+            border-color: rgba(238,156,167,.25);
+        }
+
+            .card--register .form-control:focus {
+                box-shadow: 0 0 0 0.2rem rgba(238,156,167,.25);
+            }
+
+        .card--login .card-title {
+            color: #a7bfe8;
+        }
+
+        .card--login .badge {
+            background-color: #a7bfe8;
+        }
+
+        .card--login .btn {
+            background-color: #a7bfe8;
+        }
+
+            .card--login .btn:hover {
+                background-color: #fff;
+                color: #a7bfe8 !important;
+                font-weight: bold;
+                border: 2px solid rgba(167,191,232,.25);
+            }
+
+            .card--login .btn:focus {
+                box-shadow: 0 0 0 0.2rem rgba(167,191,232,.25);
+            }
+
+        .card--login .form-control {
+            color: #a7bfe8;
+            border-color: rgba(167,191,232,.25);
+        }
+
+            .card--login .form-control:focus {
+                box-shadow: 0 0 0 0.2rem rgba(167,191,232,.25);
+            }
+
+        body {
+            background: linear-gradient(to right, #ffdde1, #ee9ca7, #a7bfe8, #6190e8);
+            background-size: 500% 500%;
+            transition: background 3s ease;
+            background-position: 50% 50%;
+        }
+
+            body.is-register {
+                background-position: 0% 50%;
+            }
+
+            body.is-login {
+                background-position: 100% 50%;
+            }
+
+        .card {
+            transition: all .3s .1s ease-out;
+        }
+
+            .card:not(.is-show) {
+                opacity: 0;
+                -webkit-transform: translate(-50%,-50%) rotateX(95deg);
+                transform: translate(-50%,-50%) rotateX(95deg);
+            }
+
+            .card.is-show {
+                opacity: 1;
+                -webkit-transform: translate(-50%,-50%);
+                transform: translate(-50%,-50%);
+                z-index: 5;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card-wrap">
+            <div class="card border-0 shadow card--welcome is-show" id="welcome">
+                <div class="card-body">
+                    <h2 class="card-title">HOŞGELDİNİZ</h2>
+                    <p>
+                        Giriş sayfasına hoş geldiniz
+                    </p>
+                    <div class="btn-wrap">
+                        <a class="btn btn-lg btn-register js-btn" data-target="register">Kayıt Ol</a><a class="btn btn-lg btn-login js-btn" data-target="login">Oturum Aç</a><a style="margin-top:15px" class="btn btn-lg btn-register js-btn" href="/AnaSayfa/Index">Ana Sayfaya Dön</a>
+                    </div>
+                    @if (TempData["hata"] != null)
+                    {
+                        <h4 style="color:orangered;">Hatalı giriş yaptınız!!!</h4>
+                    }
+                    @if (TempData["banyedin"] != null)
+                    {
+                        <h6 style="color:orangered;">
+                            Hesabınız Erişime Engellenmiştir !!!<br />
+                            Yönetici İle İletişime <a href="/AnaSayfa/Iletisim" style="color:indianred;"><u>Geçiniz</u></a>
+                        </h6>
+                    }
+                </div>
+            </div>
+            <div class="card border-0 shadow card--register" id="register">
+                <div class="card-body">
+                    <h2 class="card-title">Hesap Oluştur</h2>
+                    <p class="card-text">Kişisel bilgilerinizi girin<br />ve bizimle yolculuğa başlayın</p>
+                    <!--   <p class="badge-wrap"><a class="badge"><i class="fab fa-facebook-f"></i></a><a class="badge"><i class="fab fa-google"></i></a><a class="badge"><i class="fab fa-twitter"></i></a><a class="badge"><i class="fab fa-github"></i></a></p>
+                       <p>veya kayıt için e-postanızı kullanın</p>-->
+                    <form action="/Uye/UyeOl" method="post">
+                        <div class="form-group">
+                            <input class="form-control" type="text" name="ADSOYAD" placeholder="Ad/Soyad" required="required" />
+                        </div>
+                        <div class="form-group form-control">
+                            <label>Cinsiyet:</label>&nbsp;&nbsp;
+                            <label>Erkek:</label>&nbsp;<input type="radio" value="E" name="CINSIYET" checked="checked" />
+                            &nbsp;&nbsp; <label>Kadın:</label>&nbsp;<input type="radio" value="K" name="CINSIYET" /> <br />
+
+                        </div>
+                        <div class="form-group form-control">
+                            <label for="iller">Bir il seçin:</label> &nbsp;
+                            <select id="iller" name="SEHIR" class="form-control">
+                                <option value="Adana">Adana</option>
+                                <option value="Adıyaman">Adıyaman</option>
+                                <option value="Afyonkarahisar">Afyonkarahisar</option>
+                                <option value="Ağrı">Ağrı</option>
+                                <option value="Amasya">Amasya</option>
+                                <option value="Ankara">Ankara</option>
+                                <option value="Antalya">Antalya</option>
+                                <option value="Artvin">Artvin</option>
+                                <option value="Aydın">Aydın</option>
+                                <option value="Balıkesir">Balıkesir</option>
+                                <option value="Bilecik">Bilecik</option>
+                                <option value="Bingöl">Bingöl</option>
+                                <option value="Bitlis">Bitlis</option>
+                                <option value="Bolu">Bolu</option>
+                                <option value="Burdur">Burdur</option>
+                                <option value="Bursa">Bursa</option>
+                                <option value="Çanakkale">Çanakkale</option>
+                                <option value="Çankırı">Çankırı</option>
+                                <option value="Çorum">Çorum</option>
+                                <option value="Denizli">Denizli</option>
+                                <option value="Diyarbakır">Diyarbakır</option>
+                                <option value="Edirne">Edirne</option>
+                                <option value="Elazığ">Elazığ</option>
+                                <option value="Erzincan">Erzincan</option>
+                                <option value="Erzurum">Erzurum</option>
+                                <option value="Eskişehir">Eskişehir</option>
+                                <option value="Gaziantep">Gaziantep</option>
+                                <option value="Giresun">Giresun</option>
+                                <option value="Gümüşhane">Gümüşhane</option>
+                                <option value="Hakkari">Hakkari</option>
+                                <option value="Hatay">Hatay</option>
+                                <option value="Isparta">Isparta</option>
+                                <option value="Mersin">Mersin</option>
+                                <option value="İstanbul">İstanbul</option>
+                                <option value="İzmir">İzmir</option>
+                                <option value="Kars">Kars</option>
+                                <option value="Kastamonu">Kastamonu</option>
+                                <option value="Kayseri">Kayseri</option>
+                                <option value="Kırklareli">Kırklareli</option>
+                                <option value="Kırşehir">Kırşehir</option>
+                                <option value="Kocaeli">Kocaeli</option>
+                                <option value="Konya">Konya</option>
+                                <option value="Kütahya">Kütahya</option>
+                                <option value="Malatya">Malatya</option>
+                                <option value="Manisa">Manisa</option>
+                                <option value="Kahramanmaraş">Kahramanmaraş</option>
+                                <option value="Mardin">Mardin</option>
+                                <option value="Muğla">Muğla</option>
+                                <option value="Muş">Muş</option>
+                                <option value="Nevşehir">Nevşehir</option>
+                                <option value="Niğde">Niğde</option>
+                                <option value="Ordu">Ordu</option>
+                                <option value="Rize">Rize</option>
+                                <option value="Sakarya">Sakarya</option>
+                                <option value="Samsun">Samsun</option>
+                                <option value="Siirt">Siirt</option>
+                                <option value="Sinop">Sinop</option>
+                                <option value="Sivas">Sivas</option>
+                                <option value="Tekirdağ">Tekirdağ</option>
+                                <option value="Tokat">Tokat</option>
+                                <option value="Trabzon">Trabzon</option>
+                                <option value="Tunceli">Tunceli</option>
+                                <option value="Şanlıurfa">Şanlıurfa</option>
+                                <option value="Uşak">Uşak</option>
+                                <option value="Van">Van</option>
+                                <option value="Yozgat">Yozgat</option>
+                                <option value="Zonguldak">Zonguldak</option>
+                                <option value="Aksaray">Aksaray</option>
+                                <option value="Bayburt">Bayburt</option>
+                                <option value="Karaman">Karaman</option>
+                                <option value="Kırıkkale">Kırıkkale</option>
+                                <option value="Batman">Batman</option>
+                                <option value="Şırnak">Şırnak</option>
+                                <option value="Bartın">Bartın</option>
+                                <option value="Ardahan">Ardahan</option>
+                                <option value="Iğdır">Iğdır</option>
+                                <option value="Yalova">Yalova</option>
+                                <option value="Karabük">Karabük</option>
+                                <option value="Kilis">Kilis</option>
+                                <option value="Osmaniye">Osmaniye</option>
+                                <option value="Düzce">Düzce</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" name="KULLANICIADI" placeholder="Kullanıcı Adı" required="required" />
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="email" name="MAIL" placeholder="E-Posta" required="required" />
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="password" name="s1" placeholder="Parola" required="required" />
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="password" name="s2" placeholder="Parola Tekrar" required="required" />
+                        </div>
+                        <input type="text" hidden class="form-control" id="subject" name="robot1" value="@ViewBag.robot">
+                        <div class="form-group">
+                            <div class="d-flex justify-content-center align-items-center">
+                                <div class="col-md-4 robotkopyaengel single-day-regular" style="height: 50px; padding-top:0px; color: black; text-align: center; background-color: darkgrey; font-size: 30px; ">
+                                    @ViewBag.robot
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" id="subject" placeholder="Doğrulama Metnini Giriniz" name="robot2">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="text-align:center;">
+
+                            <button class="btn btn-lg">Kayıt Ol</button>
+
+                            @if (TempData["yaziyorumyapildi"] != null)
+                            {
+                                <h6 style="color:greenyellow;">Yorumunuz Yapıldı</h6>
+                            }
+                            
+
+                            @if (TempData["hata"] != null)
+                            {
+                                <h6 style="color:orangered;">Doğrulama Hatası</h6>
+                            }
+                        </div>
+                        
+                    </form>
+                </div>
+                <button class="btn btn-back js-btn" data-target="welcome"><i class="fas fa-angle-left"></i></button>
+            </div>
+            <div class="card border-0 shadow card--login" id="login">
+                <div class="card-body">
+                    <h2 class="card-title">Tekrar hoş geldiniz!</h2>
+                    <p>Bizimle bağlantıda kalmak için<br />lütfen kişisel bilgilerinizle giriş yapın</p>
+                    <!--  <p class="badge-wrap"><a class="badge"><i class="fab fa-facebook-f"></i></a><a class="badge"><i class="fab fa-google"></i></a><a class="badge"><i class="fab fa-twitter"></i></a><a class="badge"><i class="fab fa-github"></i></a></p>
+                      <p>veya hesabınızı kullanın</p>-->
+                    <form action="/Uye/UyeGiris/" method="post">
+                        <div class="form-group">
+                            <input class="form-control" type="text" name="KULLANICIADI" placeholder="Kullanıcı Adı" required="required" />
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="password" name="SIFRE" placeholder="Parola" required="required" />
+                        </div>
+                        <!--<p><a>Şifrenizi mi unuttunuz?</a></p>-->
+                        <button class="btn btn-lg">Oturum Aç</button> <br /><br />
+                        @if (TempData["hata"] != null)
+                        {
+                            <h4 style="color:orangered;">Hatalı giriş yaptınız!!!</h4>
+                        }
+                        @if (TempData["banyedin"] != null)
+                        {
+                            <h6 style="color:orangered;">
+                                Hesabınız Erişime Engellenmiştir !!!<br />
+                                Yönetici İle İletişime <a href="/AnaSayfa/Iletisim" style="color:indianred;"><u>Geçiniz</u></a>
+                            </h6>
+                        }
+                    </form>
+                </div>
+                <button class="btn btn-back js-btn" data-target="welcome"><i class="fas fa-angle-left"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+
+        /* View Controller
+        -----------------------------------------*/
+        const btns = document.querySelectorAll('.js-btn');
+        btns.forEach((btn) => {
+            btn.addEventListener('click', on_btn_click, true);
+            btn.addEventListener('touch', on_btn_click, true);
+        });
+
+        function on_btn_click(e) {
+            const nextID = e.currentTarget.getAttribute('data-target');
+            const next = document.getElementById(nextID);
+            if (!next) return;
+            bg_change(nextID);
+            view_change(next);
+            return false;
+        }
+
+        /* Add class to the body */
+        function bg_change(next) {
+            document.body.className = '';
+            document.body.classList.add('is-' + next);
+        }
+
+        /* Add class to a card */
+        function view_change(next) {
+            cards.forEach((card) => { card.classList.remove('is-show'); });
+            next.classList.add('is-show');
+        }
+    </script>
+
+</body>
+</html>
+

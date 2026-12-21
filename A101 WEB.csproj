@@ -1,0 +1,1717 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{99F792BC-9324-482D-A56D-C45F10F41C36}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>A101_WEB</RootNamespace>
+    <AssemblyName>A101 WEB</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44376</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\AdministratorPanelController.cs" />
+    <Compile Include="Controllers\AdminPanelUyeController.cs" />
+    <Compile Include="Controllers\AdminTasarimController.cs" />
+    <Compile Include="Controllers\AnaSayfaController.cs" />
+    <Compile Include="Controllers\ChatController.cs" />
+    <Compile Include="Controllers\HaberlerController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\MailController.cs" />
+    <Compile Include="Controllers\UrunlerController.cs" />
+    <Compile Include="Controllers\UyeController.cs" />
+    <Compile Include="Controllers\UyeIslemController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EmailUye.cs" />
+    <Compile Include="Models\Email.cs" />
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sinifim.cs" />
+    <Compile Include="Models\sp_helpdiagramdefinition_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sp_helpdiagrams_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagrams.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLADMIN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLANASAYFA.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLANASAYFAGALERI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLHABER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLHABERRESIM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLHABERYORUM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLILETISIM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLMENURESIM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLPERSONEL.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLSUBELER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLUYELER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLYAZI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLYAZIRESIM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLYONETIMKURULU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLYORUM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLZIYARETYORUM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="a101\about.html" />
+    <Content Include="a101\blog-single.html" />
+    <Content Include="a101\blog.html" />
+    <Content Include="a101\contact.html" />
+    <Content Include="a101\css\ajax-loader.gif" />
+    <Content Include="a101\css\animate.css" />
+    <Content Include="a101\css\aos.css" />
+    <Content Include="a101\css\bootstrap.min.css" />
+    <Content Include="a101\css\bootstrap\bootstrap-grid.css" />
+    <Content Include="a101\css\bootstrap\bootstrap-reboot.css" />
+    <Content Include="a101\css\css\bootstrap-reboot.css" />
+    <Content Include="a101\css\css\mixins\_text-hide.css" />
+    <Content Include="a101\css\flaticon.css" />
+    <Content Include="a101\css\icomoon.css" />
+    <Content Include="a101\css\ionicons.min.css" />
+    <Content Include="a101\css\magnific-popup.css" />
+    <Content Include="a101\css\open-iconic-bootstrap.min.css" />
+    <Content Include="a101\css\owl.carousel.min.css" />
+    <Content Include="a101\css\owl.theme.default.min.css" />
+    <Content Include="a101\css\style.css" />
+    <Content Include="a101\css\yazigalerisi.css" />
+    <Content Include="a101\fonts\flaticon\backup.txt" />
+    <Content Include="a101\fonts\flaticon\font\flaticon.css" />
+    <Content Include="a101\fonts\flaticon\font\flaticon.html" />
+    <Content Include="a101\fonts\flaticon\font\Flaticon.svg" />
+    <Content Include="a101\fonts\icomoon\icomoon.svg" />
+    <Content Include="a101\fonts\ionicons\css\ionicons.min.css" />
+    <Content Include="a101\fonts\ionicons\fonts\ionicons.svg" />
+    <Content Include="a101\fonts\open-iconic\open-iconic.svg" />
+    <Content Include="a101\images\about.jpg" />
+    <Content Include="a101\images\bg_1.jpg" />
+    <Content Include="a101\images\bg_2.jpg" />
+    <Content Include="a101\images\bg_3.jpg" />
+    <Content Include="a101\images\bg_5.jpg" />
+    <Content Include="a101\images\image_1.jpg" />
+    <Content Include="a101\images\image_2.jpg" />
+    <Content Include="a101\images\image_3.jpg" />
+    <Content Include="a101\images\image_4.jpg" />
+    <Content Include="a101\images\image_5.jpg" />
+    <Content Include="a101\images\image_6.jpg" />
+    <Content Include="a101\images\loc.png" />
+    <Content Include="a101\images\person_1.jpg" />
+    <Content Include="a101\images\person_2.jpg" />
+    <Content Include="a101\images\person_3.jpg" />
+    <Content Include="a101\images\person_4.jpg" />
+    <Content Include="a101\images\project-1.jpg" />
+    <Content Include="a101\images\project-2.jpg" />
+    <Content Include="a101\images\project-3.jpg" />
+    <Content Include="a101\images\project-4.jpg" />
+    <Content Include="a101\images\project-5.jpg" />
+    <Content Include="a101\images\project-6.jpg" />
+    <Content Include="a101\images\staff-1.jpg" />
+    <Content Include="a101\images\staff-2.jpg" />
+    <Content Include="a101\images\staff-3.jpg" />
+    <Content Include="a101\images\staff-4.jpg" />
+    <Content Include="a101\images\staff-5.jpg" />
+    <Content Include="a101\images\staff-6.jpg" />
+    <Content Include="a101\images\staff-7.jpg" />
+    <Content Include="a101\images\staff-8.jpg" />
+    <Content Include="a101\index.html" />
+    <Content Include="a101\js\aos.js" />
+    <Content Include="a101\js\bootstrap.min.js" />
+    <Content Include="a101\js\google-map.js" />
+    <Content Include="a101\js\jquery-3.2.1.min.js" />
+    <Content Include="a101\js\jquery-migrate-3.0.1.min.js" />
+    <Content Include="a101\js\jquery.animateNumber.min.js" />
+    <Content Include="a101\js\jquery.easing.1.3.js" />
+    <Content Include="a101\js\jquery.magnific-popup.min.js" />
+    <Content Include="a101\js\jquery.min.js" />
+    <Content Include="a101\js\jquery.stellar.min.js" />
+    <Content Include="a101\js\jquery.waypoints.min.js" />
+    <Content Include="a101\js\main.js" />
+    <Content Include="a101\js\owl.carousel.min.js" />
+    <Content Include="a101\js\popper.min.js" />
+    <Content Include="a101\js\scrollax.min.js" />
+    <Content Include="a101\main.html" />
+    <Content Include="a101\project.html" />
+    <Content Include="a101\readme.txt" />
+    <Content Include="a101\services.html" />
+    <Content Include="a101\team.html" />
+    <Content Include="adminpanel\assets\css\animate.css" />
+    <Content Include="adminpanel\assets\css\app-style.css" />
+    <Content Include="adminpanel\assets\css\bootstrap.css" />
+    <Content Include="adminpanel\assets\css\bootstrap.min.css" />
+    <Content Include="adminpanel\assets\css\icons.css" />
+    <Content Include="adminpanel\assets\css\pace.min.css" />
+    <Content Include="adminpanel\assets\css\sidebar-menu.css" />
+    <Content Include="adminpanel\assets\flags\1x1\ad.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ae.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\af.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ag.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ai.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\al.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\am.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ao.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\aq.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ar.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\as.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\at.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\au.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\aw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ax.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\az.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ba.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bb.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bd.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\be.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bi.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bj.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bo.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bq.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\br.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bs.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\by.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\bz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ca.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cd.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ch.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ci.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ck.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\co.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cx.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cy.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\cz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\de.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\dj.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\dk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\dm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\do.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\dz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ec.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ee.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\eg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\eh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\er.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\es-ct.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\es.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\et.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\eu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fi.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fj.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fo.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\fr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ga.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gb-eng.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gb-nir.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gb-sct.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gb-wls.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gb.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gd.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ge.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gi.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gp.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gq.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gs.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\gy.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\hk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\hm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\hn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\hr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ht.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\hu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\id.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ie.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\il.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\im.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\in.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\io.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\iq.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ir.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\is.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\it.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\je.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\jm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\jo.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\jp.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ke.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ki.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\km.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kp.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ky.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\kz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\la.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lb.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\li.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ls.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\lv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ly.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ma.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\md.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\me.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ml.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mo.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mp.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mq.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ms.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mx.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\my.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\mz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\na.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ne.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ng.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ni.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\no.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\np.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\nz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\om.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pa.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pe.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ph.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ps.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\pw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\py.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\qa.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\re.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ro.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\rs.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ru.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\rw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sa.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sb.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sd.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\se.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sh.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\si.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sj.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\so.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ss.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\st.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sx.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sy.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\sz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\td.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\th.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tj.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tk.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tl.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\to.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tr.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tv.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tw.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\tz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ua.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ug.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\um.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\un.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\us.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\uy.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\uz.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\va.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\vc.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ve.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\vg.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\vi.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\vn.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\vu.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\wf.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ws.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\ye.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\yt.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\za.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\zm.svg" />
+    <Content Include="adminpanel\assets\flags\1x1\zw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ad.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ae.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\af.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ag.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ai.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\al.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\am.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ao.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\aq.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ar.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\as.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\at.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\au.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\aw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ax.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\az.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ba.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bb.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bd.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\be.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bi.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bj.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bo.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bq.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\br.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bs.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\by.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\bz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ca.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cd.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ch.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ci.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ck.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\co.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cx.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cy.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\cz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\de.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\dj.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\dk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\dm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\do.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\dz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ec.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ee.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\eg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\eh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\er.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\es-ct.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\es.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\et.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\eu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fi.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fj.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fo.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\fr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ga.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gb-eng.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gb-nir.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gb-sct.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gb-wls.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gb.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gd.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ge.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gi.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gp.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gq.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gs.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\gy.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\hk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\hm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\hn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\hr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ht.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\hu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\id.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ie.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\il.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\im.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\in.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\io.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\iq.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ir.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\is.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\it.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\je.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\jm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\jo.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\jp.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ke.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ki.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\km.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kp.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ky.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\kz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\la.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lb.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\li.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ls.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\lv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ly.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ma.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\md.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\me.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ml.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mo.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mp.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mq.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ms.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mx.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\my.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\mz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\na.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ne.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ng.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ni.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\no.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\np.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\nz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\om.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pa.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pe.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ph.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ps.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\pw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\py.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\qa.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\re.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ro.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\rs.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ru.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\rw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sa.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sb.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sd.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\se.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sh.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\si.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sj.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\so.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ss.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\st.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sx.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sy.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\sz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\td.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\th.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tj.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tk.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tl.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\to.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tr.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tv.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tw.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\tz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ua.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ug.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\um.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\un.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\us.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\uy.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\uz.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\va.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\vc.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ve.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\vg.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\vi.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\vn.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\vu.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\wf.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ws.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\ye.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\yt.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\za.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\zm.svg" />
+    <Content Include="adminpanel\assets\flags\4x3\zw.svg" />
+    <Content Include="adminpanel\assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="adminpanel\assets\fonts\line-awesome.svg" />
+    <Content Include="adminpanel\assets\fonts\Material-Design-Iconic-Font.svg" />
+    <Content Include="adminpanel\assets\fonts\Simple-Line-Icons.svg" />
+    <Content Include="adminpanel\assets\fonts\themify.svg" />
+    <Content Include="adminpanel\assets\fonts\weathericons-regular-webfont.svg" />
+    <Content Include="adminpanel\assets\images\bg-themes\1.png" />
+    <Content Include="adminpanel\assets\images\bg-themes\2.png" />
+    <Content Include="adminpanel\assets\images\bg-themes\3.png" />
+    <Content Include="adminpanel\assets\images\bg-themes\4.png" />
+    <Content Include="adminpanel\assets\images\bg-themes\5.png" />
+    <Content Include="adminpanel\assets\images\bg-themes\6.png" />
+    <Content Include="adminpanel\assets\images\favicon.ico" />
+    <Content Include="adminpanel\assets\images\gallery\cd-icon-navigation.svg" />
+    <Content Include="adminpanel\assets\images\logo-icon.png" />
+    <Content Include="adminpanel\assets\images\timeline\angular-icon.svg" />
+    <Content Include="adminpanel\assets\images\timeline\bootstrap-4.svg" />
+    <Content Include="adminpanel\assets\images\timeline\cd-arrow.svg" />
+    <Content Include="adminpanel\assets\images\timeline\cd-icon-location.svg" />
+    <Content Include="adminpanel\assets\images\timeline\cd-icon-movie.svg" />
+    <Content Include="adminpanel\assets\images\timeline\cd-icon-picture.svg" />
+    <Content Include="adminpanel\assets\images\timeline\css-3.svg" />
+    <Content Include="adminpanel\assets\images\timeline\html5.svg" />
+    <Content Include="adminpanel\assets\images\timeline\react.svg" />
+    <Content Include="adminpanel\assets\js\app-script.js" />
+    <Content Include="adminpanel\assets\js\bootstrap.js" />
+    <Content Include="adminpanel\assets\js\bootstrap.min.js" />
+    <Content Include="adminpanel\assets\js\index.js" />
+    <Content Include="adminpanel\assets\js\jquery.min.js" />
+    <Content Include="adminpanel\assets\js\pace.min.js" />
+    <Content Include="adminpanel\assets\js\popper.min.js" />
+    <Content Include="adminpanel\assets\js\sidebar-menu.js" />
+    <Content Include="adminpanel\assets\plugins\Chart.js\Chart.min.js" />
+    <Content Include="adminpanel\assets\plugins\Chart.js\chartjs-script.js" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\css\fullcalendar.css" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\css\fullcalendar.min.css" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\css\fullcalendar.print.css" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\css\fullcalendar.print.min.css" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\js\fullcalendar-custom-script.js" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\js\fullcalendar.js" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\js\fullcalendar.min.js" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\js\jquery-ui.min.js" />
+    <Content Include="adminpanel\assets\plugins\fullcalendar\js\moment.min.js" />
+    <Content Include="adminpanel\assets\plugins\jquery.easy-pie-chart\easy-pie-chart.init.js" />
+    <Content Include="adminpanel\assets\plugins\jquery.easy-pie-chart\easypiechart.min.js" />
+    <Content Include="adminpanel\assets\plugins\jquery.easy-pie-chart\jquery.easypiechart.min.js" />
+    <Content Include="adminpanel\assets\plugins\simplebar\css\simplebar.css" />
+    <Content Include="adminpanel\assets\plugins\simplebar\js\simplebar.js" />
+    <Content Include="adminpanel\assets\plugins\sparkline-charts\jquery.sparkline.min.js" />
+    <Content Include="adminpanel\assets\plugins\sparkline-charts\sparkline-chart-script.js" />
+    <Content Include="adminpanel\calendar.html" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\ie.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\buttons\icons\cross.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\buttons\icons\key.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\buttons\icons\tick.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\buttons\readme.txt" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\buttons\screen.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\fancy-type\readme.txt" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\fancy-type\screen.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\doc.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\email.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\external.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\feed.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\im.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\pdf.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\visited.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\icons\xls.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\readme.txt" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\link-icons\screen.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\rtl\readme.txt" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\rtl\screen.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\print.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\screen.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\forms.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\grid.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\grid.png" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\ie.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\print.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\reset.css" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\src\typography.css" />
+    <Content Include="adminpanel\documentation\assets\images\htmlstructure.png" />
+    <Content Include="adminpanel\documentation\index.html" />
+    <Content Include="adminpanel\forms.html" />
+    <Content Include="adminpanel\icons.html" />
+    <Content Include="adminpanel\cu.html" />
+    <Content Include="adminpanel\License.txt" />
+    <Content Include="adminpanel\login.html" />
+    <Content Include="adminpanel\profile.html" />
+    <Content Include="adminpanel\register.html" />
+    <Content Include="adminpanel\reset-password.html" />
+    <Content Include="adminpanel\tables.html" />
+    <Content Include="AnaSayfaResimler\muge.png" />
+    <Content Include="AnaSayfaResimler\a.jpg" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\PagedList.css" />
+    <Content Include="Content\toastr.css" />
+    <Content Include="Content\toastr.min.css" />
+    <Content Include="cv\alperencv.png" />
+    <Content Include="cv\alperencvfoto.png" />
+    <Content Include="cv\yunuscvfoto.png" />
+    <Content Include="element\2408x736.png" />
+    <Content Include="element\A101_logo.svgs.png" />
+    <Content Include="element\bosyildiz.png" />
+    <Content Include="element\doluyildiz.png" />
+    <Content Include="element\user.png" />
+    <Content Include="element\UserAdmin.png" />
+    <Content Include="element\useryorum.png" />
+    <Content Include="element\yarimyildiz.png" />
+    <Content Include="cv\yunuscv.png" />
+    <Content Include="favicon.ico" />
+    <Content Include="foodfun\about.html" />
+    <Content Include="foodfun\assets\css\animate-3.7.0.css" />
+    <Content Include="foodfun\assets\css\bootstrap-4.1.3.min.css" />
+    <Content Include="foodfun\assets\css\font-awesome-4.7.0.min.css" />
+    <Content Include="foodfun\assets\css\jquery.datetimepicker.min.css" />
+    <Content Include="foodfun\assets\css\nice-select.css" />
+    <Content Include="foodfun\assets\css\owl-carousel.min.css" />
+    <Content Include="foodfun\assets\css\style.css" />
+    <Content Include="foodfun\assets\fonts\flat-icon\flaticon.css" />
+    <Content Include="foodfun\assets\fonts\flat-icon\flaticon.html" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.svg" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="foodfun\assets\images\about-bg.jpg" />
+    <Content Include="foodfun\assets\images\banner-bg.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c2.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c3.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c4.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c5.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c6.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\feature-img1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\next.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\post-img1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\post-img2.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\prev.jpg" />
+    <Content Include="foodfun\assets\images\blog\add.jpg" />
+    <Content Include="foodfun\assets\images\blog\author.png" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-1.jpg" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-2.jpg" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-3.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-1.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-2.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-3.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-4.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-5.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post1.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post2.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post3.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post4.jpg" />
+    <Content Include="foodfun\assets\images\contact-bg.jpg" />
+    <Content Include="foodfun\assets\images\customer1.png" />
+    <Content Include="foodfun\assets\images\customer2.png" />
+    <Content Include="foodfun\assets\images\deshes1.png" />
+    <Content Include="foodfun\assets\images\deshes2.png" />
+    <Content Include="foodfun\assets\images\elements\a.jpg" />
+    <Content Include="foodfun\assets\images\elements\a2.jpg" />
+    <Content Include="foodfun\assets\images\elements\d.jpg" />
+    <Content Include="foodfun\assets\images\elements\disabled-check.png" />
+    <Content Include="foodfun\assets\images\elements\disabled-radio.png" />
+    <Content Include="foodfun\assets\images\elements\f1.jpg" />
+    <Content Include="foodfun\assets\images\elements\f2.jpg" />
+    <Content Include="foodfun\assets\images\elements\f3.jpg" />
+    <Content Include="foodfun\assets\images\elements\f4.jpg" />
+    <Content Include="foodfun\assets\images\elements\f5.jpg" />
+    <Content Include="foodfun\assets\images\elements\f6.jpg" />
+    <Content Include="foodfun\assets\images\elements\f7.jpg" />
+    <Content Include="foodfun\assets\images\elements\f8.jpg" />
+    <Content Include="foodfun\assets\images\elements\g1.jpg" />
+    <Content Include="foodfun\assets\images\elements\g2.jpg" />
+    <Content Include="foodfun\assets\images\elements\g3.jpg" />
+    <Content Include="foodfun\assets\images\elements\g4.jpg" />
+    <Content Include="foodfun\assets\images\elements\g5.jpg" />
+    <Content Include="foodfun\assets\images\elements\g6.jpg" />
+    <Content Include="foodfun\assets\images\elements\g7.jpg" />
+    <Content Include="foodfun\assets\images\elements\g8.jpg" />
+    <Content Include="foodfun\assets\images\elements\primary-check.png" />
+    <Content Include="foodfun\assets\images\elements\primary-radio.png" />
+    <Content Include="foodfun\assets\images\elements\success-check.png" />
+    <Content Include="foodfun\assets\images\elements\success-radio.png" />
+    <Content Include="foodfun\assets\images\elements\user1.png" />
+    <Content Include="foodfun\assets\images\elements\user2.png" />
+    <Content Include="foodfun\assets\images\food-bg.png" />
+    <Content Include="foodfun\assets\images\food1.jpg" />
+    <Content Include="foodfun\assets\images\food2.jpg" />
+    <Content Include="foodfun\assets\images\food3.jpg" />
+    <Content Include="foodfun\assets\images\food4.jpg" />
+    <Content Include="foodfun\assets\images\food5.jpg" />
+    <Content Include="foodfun\assets\images\food6.jpg" />
+    <Content Include="foodfun\assets\images\logo\favicon.png" />
+    <Content Include="foodfun\assets\images\logo\logo.png" />
+    <Content Include="foodfun\assets\images\logo\logo2.png" />
+    <Content Include="foodfun\assets\images\menu-bg.jpg" />
+    <Content Include="foodfun\assets\images\quote.png" />
+    <Content Include="foodfun\assets\images\reservation-bg.jpg" />
+    <Content Include="foodfun\assets\images\table-bg.jpg" />
+    <Content Include="foodfun\assets\images\testimonial-bg.jpg" />
+    <Content Include="foodfun\assets\images\update1.jpg" />
+    <Content Include="foodfun\assets\images\update2.jpg" />
+    <Content Include="foodfun\assets\images\update3.jpg" />
+    <Content Include="foodfun\assets\images\welcome-bg.png" />
+    <Content Include="foodfun\assets\js\main.js" />
+    <Content Include="foodfun\assets\js\vendor\bootstrap-4.1.3.min.js" />
+    <Content Include="foodfun\assets\js\vendor\gmaps.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery-2.2.4.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery.datetimepicker.full.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery.nice-select.min.js" />
+    <Content Include="foodfun\assets\js\vendor\owl-carousel.min.js" />
+    <Content Include="foodfun\assets\js\vendor\wow.min.js" />
+    <Content Include="foodfun\blog-details.html" />
+    <Content Include="foodfun\blog-home.html" />
+    <Content Include="foodfun\contact-us.html" />
+    <Content Include="foodfun\elements.html" />
+    <Content Include="foodfun\index.html" />
+    <Content Include="foodfun\menu.html" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Resimler\bosyildiz.png" />
+    <Content Include="Resimler\Dogu1.jpg" />
+    <Content Include="Resimler\Dogu2.jpg" />
+    <Content Include="Resimler\Dogu3.jpg" />
+    <Content Include="Resimler\Dogu4.jpg" />
+    <Content Include="Resimler\Dogu5.jpg" />
+    <Content Include="Resimler\Dogu6.jpg" />
+    <Content Include="Resimler\doluyildiz.png" />
+    <Content Include="Resimler\gezi.jpg" />
+    <Content Include="Resimler\Salda-Gölü1.jpg" />
+    <Content Include="Resimler\Salda-Gölü2.jpg" />
+    <Content Include="Resimler\Salda-Gölü3.jpg" />
+    <Content Include="Resimler\Salda-Gölü4.jpg" />
+    <Content Include="Resimler\Salda-Gölü5.jpg" />
+    <Content Include="Resimler\Salda-Gölü6.jpg" />
+    <Content Include="Resimler\Urla1.jpg" />
+    <Content Include="Resimler\Urla2.jpg" />
+    <Content Include="Resimler\Urla3.jpg" />
+    <Content Include="Resimler\Urla4.jpg" />
+    <Content Include="Resimler\Urla5.jpg" />
+    <Content Include="Resimler\Urla6.jpg" />
+    <Content Include="Resimler\yorumcu.jpg" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\toastr.js" />
+    <Content Include="Scripts\toastr.min.js" />
+    <Content Include="userpanel\assets\css\demo.css" />
+    <Content Include="userpanel\assets\img\avatars\1.png" />
+    <Content Include="userpanel\assets\img\avatars\5.png" />
+    <Content Include="userpanel\assets\img\avatars\6.png" />
+    <Content Include="userpanel\assets\img\avatars\7.png" />
+    <Content Include="userpanel\assets\img\backgrounds\18.jpg" />
+    <Content Include="userpanel\assets\img\elements\1.jpg" />
+    <Content Include="userpanel\assets\img\elements\11.jpg" />
+    <Content Include="userpanel\assets\img\elements\12.jpg" />
+    <Content Include="userpanel\assets\img\elements\13.jpg" />
+    <Content Include="userpanel\assets\img\elements\17.jpg" />
+    <Content Include="userpanel\assets\img\elements\18.jpg" />
+    <Content Include="userpanel\assets\img\elements\19.jpg" />
+    <Content Include="userpanel\assets\img\elements\2.jpg" />
+    <Content Include="userpanel\assets\img\elements\20.jpg" />
+    <Content Include="userpanel\assets\img\elements\3.jpg" />
+    <Content Include="userpanel\assets\img\elements\4.jpg" />
+    <Content Include="userpanel\assets\img\elements\5.jpg" />
+    <Content Include="userpanel\assets\img\elements\7.jpg" />
+    <Content Include="userpanel\assets\img\favicon\favicon.ico" />
+    <Content Include="userpanel\assets\img\icons\brands\asana.png" />
+    <Content Include="userpanel\assets\img\icons\brands\behance.png" />
+    <Content Include="userpanel\assets\img\icons\brands\dribbble.png" />
+    <Content Include="userpanel\assets\img\icons\brands\facebook.png" />
+    <Content Include="userpanel\assets\img\icons\brands\github.png" />
+    <Content Include="userpanel\assets\img\icons\brands\google.png" />
+    <Content Include="userpanel\assets\img\icons\brands\instagram.png" />
+    <Content Include="userpanel\assets\img\icons\brands\mailchimp.png" />
+    <Content Include="userpanel\assets\img\icons\brands\slack.png" />
+    <Content Include="userpanel\assets\img\icons\brands\twitter.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\cc-primary.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\cc-success.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\cc-warning.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\chart-success.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\chart.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\paypal.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\wallet-info.png" />
+    <Content Include="userpanel\assets\img\icons\unicons\wallet.png" />
+    <Content Include="userpanel\assets\img\illustrations\girl-doing-yoga-light.png" />
+    <Content Include="userpanel\assets\img\illustrations\man-with-laptop-light.png" />
+    <Content Include="userpanel\assets\img\illustrations\page-misc-error-light.png" />
+    <Content Include="userpanel\assets\img\layouts\layout-container-light.png" />
+    <Content Include="userpanel\assets\img\layouts\layout-fluid-light.png" />
+    <Content Include="userpanel\assets\img\layouts\layout-without-menu-light.png" />
+    <Content Include="userpanel\assets\img\layouts\layout-without-navbar-light.png" />
+    <Content Include="userpanel\assets\js\config.js" />
+    <Content Include="userpanel\assets\js\dashboards-analytics.js" />
+    <Content Include="userpanel\assets\js\extended-ui-perfect-scrollbar.js" />
+    <Content Include="userpanel\assets\js\form-basic-inputs.js" />
+    <Content Include="userpanel\assets\js\main.js" />
+    <Content Include="userpanel\assets\js\pages-account-settings-account.js" />
+    <Content Include="userpanel\assets\js\ui-modals.js" />
+    <Content Include="userpanel\assets\js\ui-popover.js" />
+    <Content Include="userpanel\assets\js\ui-toasts.js" />
+    <Content Include="userpanel\assets\vendor\css\core.css" />
+    <Content Include="userpanel\assets\vendor\css\pages\page-account-settings.css" />
+    <Content Include="userpanel\assets\vendor\css\pages\page-auth.css" />
+    <Content Include="userpanel\assets\vendor\css\pages\page-icons.css" />
+    <Content Include="userpanel\assets\vendor\css\pages\page-misc.css" />
+    <Content Include="userpanel\assets\vendor\css\theme-default.css" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons.css" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons\boxicons.svg" />
+    <Content Include="userpanel\assets\vendor\js\bootstrap.js" />
+    <Content Include="userpanel\assets\vendor\js\helpers.js" />
+    <Content Include="userpanel\assets\vendor\js\menu.js" />
+    <Content Include="userpanel\assets\vendor\libs\apex-charts\apex-charts.css" />
+    <Content Include="userpanel\assets\vendor\libs\apex-charts\apexcharts.js" />
+    <Content Include="userpanel\assets\vendor\libs\highlight\highlight-github.css" />
+    <Content Include="userpanel\assets\vendor\libs\highlight\highlight.css" />
+    <Content Include="userpanel\assets\vendor\libs\highlight\highlight.js" />
+    <Content Include="userpanel\assets\vendor\libs\jquery\jquery.js" />
+    <Content Include="userpanel\assets\vendor\libs\masonry\masonry.js" />
+    <Content Include="userpanel\assets\vendor\libs\perfect-scrollbar\perfect-scrollbar.css" />
+    <Content Include="userpanel\assets\vendor\libs\perfect-scrollbar\perfect-scrollbar.js" />
+    <Content Include="userpanel\assets\vendor\libs\popper\popper.js" />
+    <Content Include="userpanel\build-config.js" />
+    <Content Include="userpanel\documentation.html" />
+    <Content Include="userpanel\gulpfile.js" />
+    <Content Include="userpanel\html\auth-forgot-password-basic.html" />
+    <Content Include="userpanel\html\auth-login-basic.html" />
+    <Content Include="userpanel\html\auth-register-basic.html" />
+    <Content Include="userpanel\html\cards-basic.html" />
+    <Content Include="userpanel\html\extended-ui-perfect-scrollbar.html" />
+    <Content Include="userpanel\html\extended-ui-text-divider.html" />
+    <Content Include="userpanel\html\form-layouts-horizontal.html" />
+    <Content Include="userpanel\html\form-layouts-vertical.html" />
+    <Content Include="userpanel\html\forms-basic-inputs.html" />
+    <Content Include="userpanel\html\forms-input-groups.html" />
+    <Content Include="userpanel\html\icons-boxicons.html" />
+    <Content Include="userpanel\html\index.html" />
+    <Content Include="userpanel\html\layouts-blank.html" />
+    <Content Include="userpanel\html\layouts-container.html" />
+    <Content Include="userpanel\html\layouts-fluid.html" />
+    <Content Include="userpanel\html\layouts-without-menu.html" />
+    <Content Include="userpanel\html\layouts-without-navbar.html" />
+    <Content Include="userpanel\html\pages-account-settings-account.html" />
+    <Content Include="userpanel\html\pages-account-settings-connections.html" />
+    <Content Include="userpanel\html\pages-account-settings-notifications.html" />
+    <Content Include="userpanel\html\pages-misc-error.html" />
+    <Content Include="userpanel\html\pages-misc-under-maintenance.html" />
+    <Content Include="userpanel\html\tables-basic.html" />
+    <Content Include="userpanel\html\ui-accordion.html" />
+    <Content Include="userpanel\html\ui-alerts.html" />
+    <Content Include="userpanel\html\ui-badges.html" />
+    <Content Include="userpanel\html\ui-buttons.html" />
+    <Content Include="userpanel\html\ui-carousel.html" />
+    <Content Include="userpanel\html\ui-collapse.html" />
+    <Content Include="userpanel\html\ui-dropdowns.html" />
+    <Content Include="userpanel\html\ui-footer.html" />
+    <Content Include="userpanel\html\ui-list-groups.html" />
+    <Content Include="userpanel\html\ui-modals.html" />
+    <Content Include="userpanel\html\ui-navbar.html" />
+    <Content Include="userpanel\html\ui-offcanvas.html" />
+    <Content Include="userpanel\html\ui-pagination-breadcrumbs.html" />
+    <Content Include="userpanel\html\ui-progress.html" />
+    <Content Include="userpanel\html\ui-spinners.html" />
+    <Content Include="userpanel\html\ui-tabs-pills.html" />
+    <Content Include="userpanel\html\ui-toasts.html" />
+    <Content Include="userpanel\html\ui-tooltips-popovers.html" />
+    <Content Include="userpanel\html\ui-typography.html" />
+    <Content Include="userpanel\index.html" />
+    <Content Include="userpanel\js\bootstrap.js" />
+    <Content Include="userpanel\js\helpers.js" />
+    <Content Include="userpanel\js\menu.js" />
+    <Content Include="userpanel\libs\apex-charts\apexcharts.js" />
+    <Content Include="userpanel\libs\highlight\highlight.js" />
+    <Content Include="userpanel\libs\jquery\jquery.js" />
+    <Content Include="userpanel\libs\masonry\masonry.js" />
+    <Content Include="userpanel\libs\perfect-scrollbar\perfect-scrollbar.js" />
+    <Content Include="userpanel\libs\popper\popper.js" />
+    <Content Include="userpanel\tasks\build.js" />
+    <Content Include="userpanel\tasks\prod.js" />
+    <Content Include="userpanel\webpack.config.js" />
+    <Content Include="uyetema\blank.html" />
+    <Content Include="uyetema\calendar.html" />
+    <Content Include="uyetema\forms.html" />
+    <Content Include="uyetema\index.html" />
+    <Content Include="uyetema\screenshot.png" />
+    <Content Include="uyetema\tables.html" />
+    <Content Include="uyetema\tabs.html" />
+    <Content Include="YonetimKuruluResim\tolga.jpg" />
+    <Content Include="YonetimKuruluResim\kamil.jpg" />
+    <Content Include="YonetimKuruluResim\meryem.jpg" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="foodfun\assets\css\style.map" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.eot" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.ttf" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.woff" />
+    <Content Include="foodfun\assets\fonts\flat-icon\_flaticon.scss" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.woff2" />
+    <Content Include="foodfun\assets\fonts\FontAwesome.otf" />
+    <Content Include="foodfun\assets\images\blog\cat-post\Thumbs.db" />
+    <Content Include="foodfun\assets\images\blog\main-blog\Thumbs.db" />
+    <Content Include="foodfun\assets\images\blog\popular-post\Thumbs.db" />
+    <Content Include="foodfun\assets\images\elements\Thumbs.db" />
+    <Content Include="foodfun\assets\images\elements\_DS_Store" />
+    <Content Include="foodfun\assets\sass\base\_base.scss" />
+    <Content Include="foodfun\assets\sass\layout\_about.scss" />
+    <Content Include="foodfun\assets\sass\layout\_banner.scss" />
+    <Content Include="foodfun\assets\sass\layout\_blog-details.scss" />
+    <Content Include="foodfun\assets\sass\layout\_blog-home.scss" />
+    <Content Include="foodfun\assets\sass\layout\_contact.scss" />
+    <Content Include="foodfun\assets\sass\layout\_deshes.scss" />
+    <Content Include="foodfun\assets\sass\layout\_elements.scss" />
+    <Content Include="foodfun\assets\sass\layout\_food.scss" />
+    <Content Include="foodfun\assets\sass\layout\_footer.scss" />
+    <Content Include="foodfun\assets\sass\layout\_header.scss" />
+    <Content Include="foodfun\assets\sass\layout\_menu.scss" />
+    <Content Include="foodfun\assets\sass\layout\_nav.scss" />
+    <Content Include="foodfun\assets\sass\layout\_preloader.scss" />
+    <Content Include="foodfun\assets\sass\layout\_reservation.scss" />
+    <Content Include="foodfun\assets\sass\layout\_table.scss" />
+    <Content Include="foodfun\assets\sass\layout\_testimonial.scss" />
+    <Content Include="foodfun\assets\sass\layout\_update.scss" />
+    <Content Include="foodfun\assets\sass\layout\_welcome.scss" />
+    <Content Include="foodfun\assets\sass\module\_btn.scss" />
+    <Content Include="foodfun\assets\sass\module\_form.scss" />
+    <Content Include="foodfun\assets\sass\module\_other.scss" />
+    <Content Include="foodfun\assets\sass\setting\_mixin.scss" />
+    <Content Include="foodfun\assets\sass\setting\_variable.scss" />
+    <Content Include="foodfun\assets\sass\style.scss" />
+    <Content Include="foodfun\Thumbs.db" />
+    <Content Include="a101\.DS_Store" />
+    <Content Include="a101\css\.DS_Store" />
+    <Content Include="a101\css\bootstrap\.DS_Store" />
+    <Content Include="a101\css\css\.DS_Store" />
+    <Content Include="a101\fonts\.DS_Store" />
+    <Content Include="a101\fonts\flaticon\.DS_Store" />
+    <Content Include="a101\fonts\flaticon\font\Flaticon.eot" />
+    <Content Include="a101\fonts\flaticon\font\Flaticon.ttf" />
+    <Content Include="a101\fonts\flaticon\font\Flaticon.woff" />
+    <Content Include="a101\fonts\flaticon\font\Flaticon.woff2" />
+    <Content Include="a101\fonts\flaticon\font\_flaticon.scss" />
+    <Content Include="a101\fonts\flaticon\license\license.pdf" />
+    <Content Include="a101\fonts\icomoon\icomoon.eot" />
+    <Content Include="a101\fonts\icomoon\icomoon.ttf" />
+    <Content Include="a101\fonts\icomoon\icomoon.woff" />
+    <Content Include="a101\fonts\ionicons\css\_ionicons.scss" />
+    <Content Include="a101\fonts\ionicons\fonts\.DS_Store" />
+    <Content Include="a101\fonts\ionicons\fonts\ionicons.eot" />
+    <Content Include="a101\fonts\ionicons\fonts\ionicons.ttf" />
+    <Content Include="a101\fonts\ionicons\fonts\ionicons.woff" />
+    <Content Include="a101\fonts\ionicons\fonts\ionicons.woff2" />
+    <Content Include="a101\fonts\open-iconic\open-iconic.eot" />
+    <Content Include="a101\fonts\open-iconic\open-iconic.otf" />
+    <Content Include="a101\fonts\open-iconic\open-iconic.ttf" />
+    <Content Include="a101\fonts\open-iconic\open-iconic.woff" />
+    <Content Include="a101\images\.DS_Store" />
+    <Content Include="a101\js\.DS_Store" />
+    <Content Include="a101\prepros-6.config" />
+    <Content Include="a101\scss\.DS_Store" />
+    <Content Include="a101\scss\bootstrap\.DS_Store" />
+    <Content Include="a101\scss\bootstrap\bootstrap-grid.scss" />
+    <Content Include="a101\scss\bootstrap\bootstrap-reboot.scss" />
+    <Content Include="a101\scss\bootstrap\bootstrap.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_alert.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_background-variant.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_badge.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_border-radius.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_box-shadow.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_breakpoints.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_buttons.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_caret.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_clearfix.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_deprecate.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_float.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_forms.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_gradients.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_grid-framework.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_grid.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_hover.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_image.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_list-group.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_lists.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_nav-divider.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_pagination.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_reset-text.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_resize.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_screen-reader.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_size.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_table-row.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_text-emphasis.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_text-hide.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_text-truncate.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_transition.scss" />
+    <Content Include="a101\scss\bootstrap\mixins\_visibility.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_align.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_background.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_borders.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_clearfix.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_display.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_embed.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_flex.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_float.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_overflow.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_position.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_screenreaders.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_shadows.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_sizing.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_spacing.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_stretched-link.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_text.scss" />
+    <Content Include="a101\scss\bootstrap\utilities\_visibility.scss" />
+    <Content Include="a101\scss\bootstrap\vendor\_rfs.scss" />
+    <Content Include="a101\scss\bootstrap\_alert.scss" />
+    <Content Include="a101\scss\bootstrap\_badge.scss" />
+    <Content Include="a101\scss\bootstrap\_breadcrumb.scss" />
+    <Content Include="a101\scss\bootstrap\_button-group.scss" />
+    <Content Include="a101\scss\bootstrap\_buttons.scss" />
+    <Content Include="a101\scss\bootstrap\_card.scss" />
+    <Content Include="a101\scss\bootstrap\_carousel.scss" />
+    <Content Include="a101\scss\bootstrap\_close.scss" />
+    <Content Include="a101\scss\bootstrap\_code.scss" />
+    <Content Include="a101\scss\bootstrap\_custom-forms.scss" />
+    <Content Include="a101\scss\bootstrap\_dropdown.scss" />
+    <Content Include="a101\scss\bootstrap\_forms.scss" />
+    <Content Include="a101\scss\bootstrap\_functions.scss" />
+    <Content Include="a101\scss\bootstrap\_grid.scss" />
+    <Content Include="a101\scss\bootstrap\_images.scss" />
+    <Content Include="a101\scss\bootstrap\_input-group.scss" />
+    <Content Include="a101\scss\bootstrap\_jumbotron.scss" />
+    <Content Include="a101\scss\bootstrap\_list-group.scss" />
+    <Content Include="a101\scss\bootstrap\_media.scss" />
+    <Content Include="a101\scss\bootstrap\_mixins.scss" />
+    <Content Include="a101\scss\bootstrap\_modal.scss" />
+    <Content Include="a101\scss\bootstrap\_nav.scss" />
+    <Content Include="a101\scss\bootstrap\_navbar.scss" />
+    <Content Include="a101\scss\bootstrap\_pagination.scss" />
+    <Content Include="a101\scss\bootstrap\_popover.scss" />
+    <Content Include="a101\scss\bootstrap\_print.scss" />
+    <Content Include="a101\scss\bootstrap\_progress.scss" />
+    <Content Include="a101\scss\bootstrap\_reboot.scss" />
+    <Content Include="a101\scss\bootstrap\_root.scss" />
+    <Content Include="a101\scss\bootstrap\_spinners.scss" />
+    <Content Include="a101\scss\bootstrap\_tables.scss" />
+    <Content Include="a101\scss\bootstrap\_toasts.scss" />
+    <Content Include="a101\scss\bootstrap\_tooltip.scss" />
+    <Content Include="a101\scss\bootstrap\_transitions.scss" />
+    <Content Include="a101\scss\bootstrap\_type.scss" />
+    <Content Include="a101\scss\bootstrap\_utilities.scss" />
+    <Content Include="a101\scss\bootstrap\_variables.scss" />
+    <Content Include="a101\scss\style.scss" />
+    <Content Include="Content\toastr.scss" />
+    <Content Include="Content\toastr.less" />
+    <Content Include="adminpanel\assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="adminpanel\assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="adminpanel\assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="adminpanel\assets\fonts\fontawesome-webfont.woff2" />
+    <Content Include="adminpanel\assets\fonts\FontAwesome.otf" />
+    <Content Include="adminpanel\assets\fonts\line-awesome.eot" />
+    <Content Include="adminpanel\assets\fonts\line-awesome.ttf" />
+    <Content Include="adminpanel\assets\fonts\line-awesome.woff" />
+    <Content Include="adminpanel\assets\fonts\line-awesome.woff2" />
+    <Content Include="adminpanel\assets\fonts\Material-Design-Iconic-Font.eot" />
+    <Content Include="adminpanel\assets\fonts\Material-Design-Iconic-Font.ttf" />
+    <Content Include="adminpanel\assets\fonts\Material-Design-Iconic-Font.woff" />
+    <Content Include="adminpanel\assets\fonts\Material-Design-Iconic-Font.woff2" />
+    <Content Include="adminpanel\assets\fonts\Simple-Line-Icons.eot" />
+    <Content Include="adminpanel\assets\fonts\Simple-Line-Icons.ttf" />
+    <Content Include="adminpanel\assets\fonts\Simple-Line-Icons.woff" />
+    <Content Include="adminpanel\assets\fonts\Simple-Line-Icons.woff2" />
+    <Content Include="adminpanel\assets\fonts\themify.eot" />
+    <Content Include="adminpanel\assets\fonts\themify.ttf" />
+    <Content Include="adminpanel\assets\fonts\themify.woff" />
+    <Content Include="adminpanel\assets\fonts\weathericons-regular-webfont.eot" />
+    <Content Include="adminpanel\assets\fonts\weathericons-regular-webfont.ttf" />
+    <Content Include="adminpanel\assets\fonts\weathericons-regular-webfont.woff" />
+    <Content Include="adminpanel\assets\fonts\weathericons-regular-webfont.woff2" />
+    <Content Include="adminpanel\documentation\assets\.DS_Store" />
+    <Content Include="adminpanel\documentation\assets\blueprint-css\plugins\.DS_Store" />
+    <Content Include="A101DATABASE\A101WEB.bak" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\AnaSayfaLayout.cshtml" />
+    <Content Include="Views\AnaSayfa\Index.cshtml" />
+    <Content Include="Views\AnaSayfa\Hakkimda.cshtml" />
+    <Content Include="Views\AnaSayfa\TumYazilar.cshtml" />
+    <Content Include="Views\Urunler\UrunlerDetay.cshtml" />
+    <Content Include="Views\Shared\AdminLayout.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\AnaSayfa\sagtarafyazipartial.cshtml" />
+    <Content Include="Views\Urunler\PartialYorumlarList.cshtml" />
+    <Content Include="Views\Urunler\PartialYaziYorumYap.cshtml" />
+    <Content Include="Views\Admin\YaziYonetim.cshtml" />
+    <Content Include="Views\Admin\YeniYazi.cshtml" />
+    <Content Include="Views\Admin\YaziGetir.cshtml" />
+    <Content Include="Views\Haberler\HaberlerDetay.cshtml" />
+    <Content Include="Views\Haberler\PartialHaberYorumlarList.cshtml" />
+    <Content Include="Views\Haberler\PartialHaberYorumYap.cshtml" />
+    <Content Include="Views\AnaSayfa\TumHaberler.cshtml" />
+    <Content Include="Views\AnaSayfa\sagtarafhaberpartial.cshtml" />
+    <Content Include="Views\Admin\HaberYonetim.cshtml" />
+    <Content Include="Views\Admin\YeniHaber.cshtml" />
+    <Content Include="Views\Admin\HaberGetir.cshtml" />
+    <Content Include="Views\Admin\AnaSayfaGetir.cshtml" />
+    <Content Include="Views\AnaSayfa\Takim.cshtml" />
+    <Content Include="Views\Admin\TakimYonetim.cshtml" />
+    <Content Include="Views\Admin\YeniYonetim.cshtml" />
+    <Content Include="Views\Admin\YonetimGetir.cshtml" />
+    <Content Include="Views\Admin\YeniPersonel.cshtml" />
+    <Content Include="Views\Admin\PersonelGetir.cshtml" />
+    <Content Include="Views\Login\Login.cshtml" />
+    <Content Include="Views\AdministratorPanel\Index.cshtml" />
+    <Content Include="Views\AdministratorPanel\AdminEkle.cshtml" />
+    <Content Include="Views\AdministratorPanel\Yorumlar.cshtml" />
+    <Content Include="Views\AdministratorPanel\SifreGuncelle.cshtml" />
+    <Content Include="Views\AdministratorPanel\HaberYorumlar.cshtml" />
+    <Content Include="Views\AnaSayfa\Ekip.cshtml" />
+    <Content Include="Views\AdministratorPanel\ZiyaretYorumlar.cshtml" />
+    <Content Include="Views\AnaSayfa\PartialZiyaretYorumYap.cshtml" />
+    <Content Include="Views\Admin\GorselEkle.cshtml" />
+    <Content Include="Views\Admin\HaberGorselEkle.cshtml" />
+    <Content Include="Views\Urunler\PartialYaziResimler.cshtml" />
+    <Content Include="Views\Uye\UyelikIslem.cshtml" />
+    <Content Include="userpanel\.browserslistrc" />
+    <Content Include="userpanel\.eslintignore" />
+    <Content Include="userpanel\.eslintrc.json" />
+    <Content Include="userpanel\.github\workflows\handle-new-issue-comment.yml" />
+    <Content Include="userpanel\.github\workflows\handle-new-issue.yml" />
+    <Content Include="userpanel\.github\workflows\issue-staler.yml" />
+    <Content Include="userpanel\.gitignore" />
+    <Content Include="userpanel\.prettierignore" />
+    <Content Include="userpanel\.prettierrc.json" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons\boxicons.eot" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons\boxicons.ttf" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons\boxicons.woff" />
+    <Content Include="userpanel\assets\vendor\fonts\boxicons\boxicons.woff2" />
+    <Content Include="userpanel\CHANGELOG.md" />
+    <Content Include="userpanel\fonts\boxicons.scss" />
+    <Content Include="userpanel\libs\apex-charts\apex-charts.scss" />
+    <Content Include="userpanel\libs\highlight\highlight-github.scss" />
+    <Content Include="userpanel\libs\highlight\highlight.scss" />
+    <Content Include="userpanel\libs\perfect-scrollbar\perfect-scrollbar.scss" />
+    <Content Include="userpanel\LICENSE.md" />
+    <Content Include="userpanel\package-lock.json" />
+    <Content Include="userpanel\package.json" />
+    <Content Include="userpanel\README.md" />
+    <Content Include="userpanel\scss\core.scss" />
+    <Content Include="userpanel\scss\pages\page-account-settings.scss" />
+    <Content Include="userpanel\scss\pages\page-auth.scss" />
+    <Content Include="userpanel\scss\pages\page-icons.scss" />
+    <Content Include="userpanel\scss\pages\page-misc.scss" />
+    <Content Include="userpanel\scss\theme-default.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_floating-labels.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_form-control.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_form-range.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_form-select.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_input-group.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_labels.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\forms\_validation.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_alert.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_badge.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_buttons.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_caret.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_dropdown.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_forms.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_list-group.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_misc.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_navs.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_pagination.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_progress.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_table-variants.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\mixins\_toasts.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_accordion.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_alert.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_badge.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_breadcrumb.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_button-group.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_buttons.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_card.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_carousel.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_close.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_dropdown.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_forms.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_functions.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_include.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_list-group.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_mixins.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_modal.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_nav.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_navbar.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_offcanvas.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_pagination.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_popover.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_progress.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_reboot.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_root.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_spinners.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_tables.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_toasts.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_tooltip.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_type.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_utilities-ltr.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_utilities.scss" />
+    <Content Include="userpanel\scss\_bootstrap-extended\_variables.scss" />
+    <Content Include="userpanel\scss\_bootstrap.scss" />
+    <Content Include="userpanel\scss\_colors.scss" />
+    <Content Include="userpanel\scss\_components.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_app-brand.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_avatar.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_footer.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_menu.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_misc.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_navbar.scss" />
+    <Content Include="userpanel\scss\_components\mixins\_text-divider.scss" />
+    <Content Include="userpanel\scss\_components\_app-brand.scss" />
+    <Content Include="userpanel\scss\_components\_avatar.scss" />
+    <Content Include="userpanel\scss\_components\_base.scss" />
+    <Content Include="userpanel\scss\_components\_common.scss" />
+    <Content Include="userpanel\scss\_components\_footer.scss" />
+    <Content Include="userpanel\scss\_components\_include.scss" />
+    <Content Include="userpanel\scss\_components\_layout.scss" />
+    <Content Include="userpanel\scss\_components\_menu.scss" />
+    <Content Include="userpanel\scss\_components\_mixins.scss" />
+    <Content Include="userpanel\scss\_components\_text-divider.scss" />
+    <Content Include="userpanel\scss\_components\_variables.scss" />
+    <Content Include="userpanel\scss\_custom-variables\_bootstrap-extended.scss" />
+    <Content Include="userpanel\scss\_custom-variables\_components.scss" />
+    <Content Include="userpanel\scss\_custom-variables\_libs.scss" />
+    <Content Include="userpanel\scss\_custom-variables\_pages.scss" />
+    <Content Include="userpanel\scss\_custom-variables\_support.scss" />
+    <Content Include="userpanel\scss\_theme\_common.scss" />
+    <Content Include="userpanel\scss\_theme\_theme.scss" />
+    <Content Include="userpanel\yarn.lock" />
+    <Content Include="Views\AnaSayfa\Iletisim.cshtml" />
+    <Content Include="uyetema\LICENSE" />
+    <Content Include="uyetema\README.md" />
+    <Content Include="Views\Shared\UyeIslemLayout.cshtml" />
+    <Content Include="Views\UyeIslem\Index.cshtml" />
+    <Content Include="Views\UyeIslem\Bilgi.cshtml" />
+    <Content Include="Views\UyeIslem\Mesajlar.cshtml" />
+    <Content Include="Views\AdminPanelUye\UyeListesi.cshtml" />
+    <Content Include="Views\UyeIslem\HesapBilgi.cshtml" />
+    <Content Include="Views\AdminTasarim\AnaSayfaGaleri.cshtml" />
+    <Content Include="Views\AdminTasarim\MenuResimGaleri.cshtml" />
+    <Content Include="Views\Mail\form.cshtml" />
+    <Content Include="Views\AnaSayfa\FACE.cshtml" />
+    <Content Include="Views\Haberler\FACECE.cshtml" />
+    <Content Include="Views\AnaSayfa\TumYazilarT.cshtml" />
+    <Content Include="Views\AnaSayfa\TumHaberlerT.cshtml" />
+    <Content Include="Views\UyeIslem\IletisimPost.cshtml" />
+    <Content Include="Views\Haberler\PartialDuyuruResimler.cshtml" />
+    <Content Include="Views\AdminTasarim\MenuGorselGuncelleSayfasi.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="HaberResimler\" />
+    <Folder Include="logo\" />
+    <Folder Include="MenuResimler\" />
+    <Folder Include="PersonelResim\" />
+    <Folder Include="Views\Chat\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>49738</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44376/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Bu proje bu bilgisayarda olmayan NuGet paketlerine başvuru yapıyor. Bunları indirmek için NuGet Paket Geri Yükleme'yi kullanın. Daha fazla bilgi için, bkz. http://go.microsoft.com/fwlink/?LinkID=322105. Eksik dosya: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,166 @@
+﻿@model A101_WEB.Models.TBLYAZI
+@{
+    ViewBag.Title = "YaziGetir";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<head>
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-lite.min.js"></script>
+</head>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+
+        <!--Start Dashboard Content
+
+    <div class="card mt-3">
+        <div class="card-content">
+            <div class="row row-group m-0">
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">9526 <span class="float-right"><i class="fa fa-shopping-cart"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Total Orders <span class="float-right">+4.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">8323 <span class="float-right"><i class="fa fa-usd"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Total Revenue <span class="float-right">+1.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">6200 <span class="float-right"><i class="fa fa-eye"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Visitors <span class="float-right">+5.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 col-xl-3 border-light">
+                    <div class="card-body">
+                        <h5 class="text-white mb-0">5630 <span class="float-right"><i class="fa fa-envira"></i></span></h5>
+                        <div class="progress my-3" style="height:3px;">
+                            <div class="progress-bar" style="width:55%"></div>
+                        </div>
+                        <p class="mb-0 text-white small-font">Messages <span class="float-right">+2.2% <i class="zmdi zmdi-long-arrow-up"></i></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        -->
+
+
+        <div class="row">
+            <div class="col-12 col-lg-12">
+
+                @using (Html.BeginForm("YaziGuncelle", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="card-title">Ürün Güncelle</div>
+                                <hr>
+                                <form>
+                                    <div hidden class="col-lg-2">
+                                        @Html.TextBoxFor(x => x.YAZIID, new { @class = "form-control", required = "required" })
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-6">BAŞLIK *</label>
+                                        <input type="text" value="@Model.BASLIK" name="BASLIK" class="form-control form-control-rounded" id="input-6" placeholder="Enter Your Name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-7">YAZAR *</label>
+                                        <input type="text" value="@Model.YAZAR" name="YAZAR" class="form-control form-control-rounded" id="input-7" placeholder="Enter Your Email Address" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-8">TARİH *</label>
+                                        <input type="date" value="@Model.TARIH.Value.ToString("yyyy-MM-dd")" name="TARIH" class="form-control form-control-rounded" id="input-8" placeholder="Enter Your Mobile Number" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-7">FIYAT</label>
+                                        <input type="text" value="@Model.FIYAT" name="FIYAT" class="form-control form-control-rounded" id="input-7" placeholder="Enter Your Email Address">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-9">RESİM SEÇ *</label>
+                                        <table>
+                                            <tr>
+                                                <td class="col-md-6">
+                                                    <input class="form-control form-control form-control-rounded"
+                                                           id="resim"
+                                                           type="file"
+                                                           onchange="$('.resim')[0].src = window.URL.createObjectURL(this.files[0])"
+                                                           name="RESIM" />
+                                                </td>
+                                                <td class="col-md-8"><img class="resim" id="secilenresim" style="width:auto; height:100px;" src="~/Resimler/@Model.RESIM" /></td>
+
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-10">ÖZET *</label>
+                                        <textarea class="form-control form-control-rounded" name="OZET" rows="6" placeholder="Confirm Password" required>@Model.OZET</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="input-10">AÇIKLAMA *</label>
+                                        @Html.TextAreaFor(x => x.ACIKLAMA, new { @class = "form-control", required = "required", id = "summernote" })
+                                    </div>
+
+                                    <div class="form-group py-2">
+                                        <div class="icheck-material-white">
+                                            <input type="checkbox" id="user-checkbox2" checked="" />
+                                            <label for="user-checkbox2">I Agree Terms & Conditions</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="submit" class="btn btn-light btn-round px-5"><i class="icon-save"></i> KAYDET</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+        </div><!--End Row-->
+        <!--End Dashboard Content-->
+        <!--start overlay-->
+        <div class="overlay toggle-menu"></div>
+        <!--end overlay-->
+
+    </div>
+    <!-- End container-fluid-->
+
+</div><!--End content-wrapper-->
+<!--Start Back To Top Button-->
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i> </a>
+<!--End Back To Top Button-->
+<!--Start footer-->
+
+
+<script>
+    $('#summernote').summernote({
+        placeholder: 'Hello stand alone ui',
+        tabsize: 2,
+        height: 120,
+        toolbar: [
+            ['style', ['style']],
+            ['font', ['bold', 'underline', 'clear']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'video']],
+            ['view', ['fullscreen', 'codeview', 'help']]
+        ]
+    });
+</script>

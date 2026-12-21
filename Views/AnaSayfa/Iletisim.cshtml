@@ -1,0 +1,175 @@
+﻿<!--model A101_WEB.Models.TBLILETISIM-->
+@model A101_WEB.Models.Email
+@{
+    ViewBag.Title = "Iletisim";
+    Layout = "~/Views/Shared/AnaSayfaLayout.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="~/a101/css/open-iconic-bootstrap.min.css">
+<link rel="stylesheet" href="~/a101/css/animate.css">
+
+<link rel="stylesheet" href="~/a101/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/a101/css/owl.theme.default.min.css">
+<link rel="stylesheet" href="~/a101/css/magnific-popup.css">
+
+<link rel="stylesheet" href="~/a101/css/aos.css">
+
+<link rel="stylesheet" href="~/a101/css/ionicons.min.css">
+
+<link rel="stylesheet" href="~/a101/css/flaticon.css">
+<link rel="stylesheet" href="~/a101/css/icomoon.css">
+<link rel="stylesheet" href="~/a101/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Single+Day&display=swap" rel="stylesheet">
+<style>
+    .form-group .d-flex {
+        align-items: center; /* Dikey hizalama */
+    }
+
+    .form-group .text-danger {
+        margin-left: 10px; /* Hata mesajı için sol boşluk */
+    }
+</style>
+<style>
+    .single-day-regular {
+        font-family: "Single Day", cursive;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+
+    .robotkopyaengel {
+        user-select: none; /* Metin seçimini engeller */
+    }
+</style>
+
+<section class="ftco-section contact-section">
+    <div class="container">
+        <div class="row d-flex mb-5 contact-info justify-content-center">
+            <div class="col-md-10">
+
+                <div class="row mb-5">
+
+                    <div class="col-md-4 text-center d-flex">
+                        <div class="border w-100 p-4">
+                            <div class="icon">
+                                <span class="icon-map-o"></span>
+                            </div>
+                            <p><span>Adres:</span>  @ViewBag.ADRES</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center d-flex">
+                        <div class="border w-100 p-4">
+                            <div class="icon">
+                                <span class="icon-tablet"></span>
+                            </div>
+                            <p><span>Telefon:</span> <a href="tel://@ViewBag.TELEFON">@ViewBag.TELEFON</a></p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center d-flex">
+                        <div class="border w-100 p-4">
+                            <div class="icon">
+                                <span class="icon-envelope-o"></span>
+                            </div>
+                            <p><span>E-Posta:</span> <a href="mailto:info@yoursite.com">@ViewBag.EPOSTA</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!---------------------------------------------------------------------------------------------------------------->
+
+
+        <div class="row block-9 justify-content-center mb-5">
+            <div class="col-md-10 mb-md-5">
+                <h2 class="text-center">Bizimle İletişime <br>Geçin</h2>
+                @using (Html.BeginForm("Gonder", "Mail", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        <div class="alert alert-danger">@TempData["Message"]</div>
+                    </div>
+                    @*<div hidden class="form-group">
+                            <label>Alıcı:</label><br />
+                            Html.EditorFor(x => x.Alici, new { htmlAttributes = new { class = "form-control" } })
+                            Html.ValidationMessageFor(x => x.Alici, "", new { class = "text-danger" })
+                        </div>*@
+                    <div class="form-group">
+                        <label for="email">Başlık:</label><br />
+                        @Html.EditorFor(x => x.Baslik, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(x => x.Baslik, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Ad - Soyad:</label><br />
+                        @*   @Html.EditorFor(x => x.AdSoyad, new { @class = "form-control" })  virgünden sonrakı new class lar değiştirildi
+                            @Html.ValidationMessageFor(x => x.AdSoyad, "", new { @class = "text-danger" })*@
+                        @Html.EditorFor(x => x.AdSoyad, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(x => x.AdSoyad, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-posta:</label><br />
+                        @Html.EditorFor(x => x.UserEmail, new { htmlAttributes = new { @class = "form-control", @type = "email" } })
+                        @Html.ValidationMessageFor(x => x.UserEmail, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Mesaj:</label><br />
+                        @Html.TextAreaFor(x => x.Icerik, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(x => x.Icerik, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Dosya:</label><br />
+                        <input type="file" name="myFiles" />
+                    </div>
+                    <input type="text" hidden class="form-control" id="subject" name="robot1" value="@ViewBag.robot">
+                    <div class="form-group">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <div class="col-md-4 robotkopyaengel single-day-regular" style="height: 50px; padding-top:0px; color: black; text-align: center; background-color: darkgrey; font-size: 35px; ">
+                                @ViewBag.robot
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control" id="subject" placeholder="Doğrulama Metnini Giriniz" name="robot2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="text-align:center;">
+
+                        <button type="submit" class="btn py-3 px-4 btn-primary">Gönder</button>
+
+                        @if (TempData["hata"] != null)
+                        {
+                            <h6 style="color:orangered;">Doğrulama Hatası</h6>
+                        }
+                    </div>
+                }
+            </div>
+        </div><!--------------------------------------------------------------------------------------------->
+
+
+
+    </div>
+</section>
+
+<!-- loader
+<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" /><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00" /></svg></div>
+-->
+
+<script src="~/a101/js/jquery.min.js"></script>
+<script src="~/a101/js/jquery-migrate-3.0.1.min.js"></script>
+<script src="~/a101/js/popper.min.js"></script>
+<script src="~/a101/js/bootstrap.min.js"></script>
+<script src="~/a101/js/jquery.easing.1.3.js"></script>
+<script src="~/a101/js/jquery.waypoints.min.js"></script>
+<script src="~/a101/js/jquery.stellar.min.js"></script>
+<script src="~/a101/js/owl.carousel.min.js"></script>
+<script src="~/a101/js/jquery.magnific-popup.min.js"></script>
+<script src="~/a101/js/aos.js"></script>
+<script src="~/a101/js/jquery.animateNumber.min.js"></script>
+<script src="~/a101/js/scrollax.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+<script src="~/a101/js/google-map.js"></script>
+<script src="~/a101/js/main.js"></script>

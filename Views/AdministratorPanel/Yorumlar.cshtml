@@ -1,0 +1,318 @@
+﻿@using A101_WEB.Models
+@using PagedList.Mvc;
+@model PagedList.IPagedList<TBLYORUM>
+@{
+    ViewBag.Title = "Yorumlar";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@{
+    string isim = "aa";
+    string isimsil = "bb";
+}
+
+@{
+    A101WEBEntities kk = new A101WEBEntities();
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    .search-container {
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+        .search-container input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+</style>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Ürün Yorumları
+                    </div>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="col-md-5 form-control" placeholder="Ad/Soyad, E-Posta veya Başlık ara..." onkeyup="searchComments()">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="commentTable">
+                            <thead>
+                                <tr>
+                                    <th hidden>Id</th>
+                                    <th>Ad/Soyad</th>
+                                    <th>E-Posta</th>
+                                    <th>Başlık</th>
+                                    <th>Tarih</th>
+                                    <th>Yıldız</th>
+                                    <th>Sil</th>
+                                    <th>Kullanıcıyı<br /> Yasakla</th>
+                                    <th>Durum<br /> Güncelle</th>
+                                    <th>Kullanıcı<br /> Seçimi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model)
+                                {
+                                    isim = isim + x.YORUMID;
+                                    isimsil = isimsil + x.YORUMID;
+                                    <tr>
+                                        <td hidden>@x.YORUMID</td>
+                                        <td>@x.ADSOYAD</td>
+                                        <td>@x.MAIL</td>
+                                        <td>
+                                            <a class="btn badge-primary" data-toggle="modal" data-target="#@isim">
+                                                <span>
+                                                    @(x.TBLYAZI.BASLIK.Length > 20 ? x.TBLYAZI.BASLIK.Substring(0, 20) + "..." : x.TBLYAZI.BASLIK)
+                                                </span>
+
+                                            </a>
+                                        </td>
+                                        <td>@x.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                                        <td>
+                                            @if (x.YILDIZ == 5)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 4)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 3)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 2)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                            @if (x.YILDIZ == 1)
+                                            {
+                                                <img src="~/element/doluyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                                <img src="~/element/bosyildiz.png" width="20px" />
+                                            }
+                                        </td>
+                                        <td>
+                                            <div hidden class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Sil", "YorumSil", new { id = x.YORUMID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu yorum kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                            <a class="btn badge-primary" data-toggle="modal" data-target="#@isimsil">
+                                                Sil
+                                            </a>
+                                        </td>
+                                        <td>
+                                            @{
+                                                var kullanicibul = kk.TBLUYELER.FirstOrDefault(e => e.MAIL == x.MAIL);
+                                                if (kullanicibul != null)
+                                                {
+                                                    int uyeId = kullanicibul.UYEID;
+                                                    bool uyevaziyet = kullanicibul.DURUM.Value;
+                                                    if (uyevaziyet == true)
+                                                    {
+                                                        <a href="/AdminPanelUye/UyenaBans/@uyeId" type="button" class="btn rounded-pill btn-outline-success">Açık</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="/AdminPanelUye/UyenaBans/@uyeId" type="button" class="btn rounded-pill btn-outline-danger">Erişim Engellendi</a>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <b class="btn rounded-pill btn-outline-info">Admin Engellenemez</b>
+                                                }
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (x.DURUM == true)
+                                            {
+                                                <a href="/AdministratorPanel/GosterGizle/@x.YORUMID" type="button" class="btn rounded-pill btn-outline-success">Görünür</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="/AdministratorPanel/GosterGizle/@x.YORUMID" type="button" class="btn rounded-pill btn-outline-danger">Gizli</a>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (x.KUDURUM == true)
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-success">Görününür</span>
+                                            }
+                                            else
+                                            {
+                                                <span style="font-size:13px;" class="badge badge-pill badge-danger">Gizli</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                    <!--<h5>(y.ADSOYAD ?? "")</h5>
+                <p>(y.UNVAN ?? "")</p>null dönebilir
+                <p>(y.MAIL ?? "")</p>
+
+
+
+                            var adSoyad = card.querySelector("h5").textContent?.toLowerCase() ?? "";
+        var ePosta = card.querySelectorAll("p")[1].textContent?.toLowerCase() ?? "";
+        var unvan = card.querySelectorAll("p")[0].textContent?.toLowerCase() ?? "";-->
+                                    <div class="modal fade" id="@isim" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" style="color:black;" id="exampleModalLongTitle">@x.TBLYAZI.BASLIK</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">×</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body" style="color:black; max-height: 400px; overflow-y: auto; word-wrap: break-word; white-space: normal;">
+                                                    <p>@x.YORUM</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Çıkış</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal fade" id="@isimsil" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" style="color:black;" id="exampleModalLongTitle">Yorum Sil</h5>
+                                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                        <span aria-hidden="true">×</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body" style="color:black; max-height: 400px; overflow-y: auto; word-wrap: break-word; white-space: normal;">
+                                                    @{
+                                                        var uye = kk.TBLUYELER.FirstOrDefault(e => e.MAIL == x.MAIL);
+                                                        var admin = uye == null ? kk.TBLADMIN.FirstOrDefault(e => e.EMAIL == x.MAIL) : null;
+                                                        var yazacakmail = "";
+                                                        if (uye != null && !string.IsNullOrEmpty(uye.KULLANICIADI))
+                                                        {
+                                                            yazacakmail = uye.KULLANICIADI;
+                                                            <p>Kullanıcı Adı:<strong>@uye.KULLANICIADI</strong></p>
+                                                        }
+                                                        else if (admin != null && !string.IsNullOrEmpty(admin.KULLANICIADI))
+                                                        {
+                                                            yazacakmail = admin.KULLANICIADI;
+                                                            <p>Admin Adı: <strong>@admin.KULLANICIADI</strong></p>
+                                                        }
+                                                        else
+                                                        {
+                                                            yazacakmail = "Mail Bulunamadı";
+                                                        }
+                                                    }
+                                                    <p>@yazacakmail   Kişisinin</p>
+                                                    <p>@x.YORUM</p>
+                                                    <p>Yorumu silinecektir. Onaylıyor musunuz?</p>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <a href="/AdministratorPanel/YorumSil/@x.YORUMID" class="btn btn-secondary">Evet</a>
+                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Hayır</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </tbody>
+                        </table>
+                        <div style="padding-left:20px;">
+                            @Html.PagedListPager((PagedList.IPagedList)Model, yorumsayfa => Url.Action("Yorumlar", new { yorumsayfa, search = Request.QueryString["search"] }))
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+<script>
+    function searchComments() {
+        var input = document.getElementById("searchInput").value.toLowerCase();
+        var table = document.getElementById("commentTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var adSoyad = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            var mail = rows[i].getElementsByTagName("td")[2].textContent.toLowerCase();
+            var baslik = rows[i].getElementsByTagName("td")[3].textContent.toLowerCase();
+            if (adSoyad.indexOf(input) > -1 || mail.indexOf(input) > -1 || baslik.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+@if (TempData["yorumsil"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        Swal.fire({
+            title: "Yorum Silindi",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["gg"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        Swal.fire({
+            title: "Yorum Düzenlendi",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["yasak"] != null)
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        Swal.fire({
+            title: "Üye Yasaklandı",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewBag.Title = "Bilgi";
+    Layout = "~/Views/Shared/UyeIslemLayout.cshtml";
+}
+
+<main class="w-full flex-grow p-6">
+    <h1 class="w-full text-3xl text-black pb-6">HESAP GÜNCELLE</h1>
+
+    <div class="flex flex-wrap">
+        <div class="w-full lg:w-1/2 my-6 pr-0 lg:pr-2">
+            <p class="text-xl pb-6 flex items-center">
+                <i class="fas fa-list mr-3"></i> Bilgi Güncelle
+            </p>
+            <div class="leading-loose">
+                <form action="/UyeIslem/BilgiGuncelle" method="post" class="p-10 bg-white rounded shadow-xl">
+                    <div class="">
+                        <label class="block text-sm text-gray-600" for="name">Ad/Soyad</label>
+                        <input class="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" id="name" name="ADSOYAD" type="text" required placeholder="Ad/Soyad" value="@ViewBag.vbadsoyad" aria-label="Name">
+                    </div>
+                    <div class="">
+                        <label class="block text-sm text-gray-600" for="name">Kullanıcı Adı</label>
+                        <input class="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" id="name" name="KULLANICIADI" type="text" required placeholder="Kullanıcı Adı" value="@ViewBag.vbkullaniciadi" aria-label="Name">
+                    </div>
+                    <!-- <div class="mt-2">
+                        <label class="block text-sm text-gray-600" for="email">E-Posta</label>
+                        <input class="w-full px-5  py-4 text-gray-700 bg-gray-200 rounded" id="email" name="MAIL" type="text" required placeholder="E-Posta" value="@ViewBag.vbemail" aria-label="Email">
+                    </div>-->
+                    <div class="mt-2">
+                        <label class="block text-sm text-gray-600" for="email">Adres</label>
+                        <input class="w-full px-5  py-4 text-gray-700 bg-gray-200 rounded" name="SEHIR" type="text" value="@ViewBag.vbsehir" required placeholder="Adres">
+                    </div>
+                    <!--     <div class="mt-2">
+                        <label class=" block text-sm text-gray-600" for="message">Message</label>
+                        <textarea class="w-full px-5 py-2 text-gray-700 bg-gray-200 rounded" id="message" name="message" rows="6" required placeholder="Your inquiry.." aria-label="Email"></textarea>
+                    </div>-->
+                    <div class="mt-6">
+                        <button class="px-4 py-1 text-white font-light tracking-wider bg-gray-900 rounded" type="submit">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 mt-6 pl-0 lg:pl-2">
+            <p class="text-xl pb-6 flex items-center">
+                <i class="fas fa-list mr-3"></i> Şifre Güncelle
+            </p>
+            <div class="leading-loose">
+                <form action="/UyeIslem/SifreGuncelle" method="post" class="p-10 bg-white rounded shadow-xl">
+                    <p class="text-lg text-gray-800 font-medium pb-4"></p>
+                    <div class="">
+                        <label class="block text-sm text-gray-600" for="cus_name">Eski Şifre</label>
+                        <input class="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded" id="cus_name" name="es" type="password" required placeholder="Eski Şifre" aria-label="Name">
+                    </div>
+                    <!--
+                    <div class="mt-2">
+                        <label class="block text-sm text-gray-600" for="cus_email">Email</label>
+                        <input class="w-full px-5  py-4 text-gray-700 bg-gray-200 rounded" id="cus_email" name="cus_email" type="text" required="" placeholder="Your Email" aria-label="Email">
+                    </div>
+                    <div class="mt-2">
+                        <label class=" block text-sm text-gray-600" for="cus_email">Address</label>
+                        <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="cus_email" name="cus_email" type="text" required="" placeholder="Street" aria-label="Email">
+                    </div>
+                    <div class="mt-2">
+                        <label class="hidden text-sm block text-gray-600" for="cus_email">City</label>
+                        <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="cus_email" name="cus_email" type="text" required="" placeholder="City" aria-label="Email">
+                    </div>-->
+                    <div class="inline-block mt-2 w-1/2 pr-1">
+                        <label class="hidden block text-sm text-gray-600" for="cus_email">Yeni Şifre</label>
+                        <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="cus_email" name="ys1" type="password" required placeholder="Yeni Şifre" aria-label="Email">
+                    </div>
+                    <div class="inline-block mt-2 -mx-1 pl-1 w-1/2">
+                        <label class="hidden block text-sm text-gray-600" for="cus_email">Yeni Şifre Tekrar</label>
+                        <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="cus_email" name="ys2" type="password" required placeholder="Yeni Şifre Tekrar" aria-label="Email">
+                    </div>
+                    <!--  <p class="text-lg text-gray-800 font-medium py-4">Payment information</p>
+                    <div class="">
+                        <label class="block text-sm text-gray-600" for="cus_name">Card</label>
+                        <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="cus_name" name="cus_name" type="text" required="" placeholder="Card Number MM/YY CVC" aria-label="Name">
+                    </div>-->
+                    <div class="mt-6">
+                        <button class="px-4 py-1 text-white font-light tracking-wider bg-gray-900 rounded" type="submit">Kaydet</button>
+                    </div>
+                    @if (TempData["hata"] != null)
+                    {
+                        <h6 style="color:orangered;">İki Şifrenizde uyumlu değil!!!</h6>
+                    }
+                </form>
+            </div>
+            <p hidden class="pt-6 text-gray-600">
+                Source: <a hidden class="underline" href="https://tailwindcomponents.com/component/checkout-form">https://tailwindcomponents.com/component/checkout-form</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@if (TempData["sifreguncelle"] != null)
+{
+
+    <script>
+        Swal.fire({
+            title: "Şifre Güncellendi",
+            icon: "success",
+            draggable: true
+        });</script>
+}
+
+@if (TempData["guncelle"] != null)
+{
+
+    <script>
+        Swal.fire({
+            title: "Hesap Bilgileri Güncellendi",
+            icon: "success",
+            draggable: true
+        });</script>
+}

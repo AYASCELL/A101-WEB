@@ -1,0 +1,301 @@
+﻿@using A101_WEB.Models
+@using PagedList.Mvc;
+@model PagedList.IPagedList<TBLYAZI>
+@{
+    ViewBag.Title = "YaziYonetim";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    .gallery-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .gallery-name {
+        background-color: #2c3e50;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .image-gallery {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .gallery-image {
+        border-radius: 50%;
+        overflow: hidden;
+        width: 50px;
+        height: 50px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s, z-index 0s;
+        position: relative;
+        margin-left: -10px;
+    }
+
+        .gallery-image:hover {
+            transform: scale(1.2);
+            z-index: 1;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .search-container {
+        margin-bottom: 20px;
+        padding: 10px;
+    }
+
+        .search-container input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+</style>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Ürünler
+                        <div class="card-action">
+                            <div style="margin-right:20px">
+                                <a href="/Admin/YeniYazi" type="button" class="btn rounded-pill btn-outline-primary">Ekle</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="col-md-5 form-control" placeholder="Ürün başlığına göre ara..." onkeyup="searchProducts()">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless" id="productTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>BAŞLIK</th>
+                                    <th>RESİM</th>
+                                    <th>GÖRSELLER</th>
+                                    <th>FİYAT</th>
+                                    <th>Tarih</th>
+                                    <th>BEĞENİ</th>
+                                    <th>Görsel Ekle</th>
+                                    <th>SİL</th>
+                                    <th>GÜNCELLE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var x in Model)
+                                {
+                                    <tr>
+                                        <td>@x.YAZIID</td>
+                                        <td>@x.BASLIK</td>
+                                        <td><img src="~/Resimler/@x.RESIM" class="product-img" alt="product img"></td>
+                                        <td>
+                                            <div class="gallery-container">
+                                                <div class="image-gallery">
+                                                    @{
+                                                        A101WEBEntities db = new A101WEBEntities();
+                                                        var gorseller = db.TBLYAZIRESIM.Where(c => c.YAZIID == x.YAZIID).ToList();
+                                                    }
+                                                    @if (gorseller.Count() > 0)
+                                                    {
+                                                        foreach (var a in gorseller)
+                                                        {
+                                                            <div class="gallery-image"><img src="~/Resimler/@a.RESIM" alt="@x.BASLIK"></div>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <h6 style="padding:5px 20px; border-radius:15px;" class="bg-info">Görsel Yok</h6>
+                                                    }
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>@x.FIYAT ₺</td>
+                                        <td>@x.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                                        <td>@x.BEGENI</td>
+                                        <td><a href="/Admin/GorselEkle/@x.YAZIID" type="button" class="btn rounded-pill btn-outline-primary">Görsel Ekle</a></td>
+                                        <td>
+                                            <div class="btn rounded-pill btn-outline-danger">
+                                                @Html.ActionLink("Sil", "YaziSil", new { id = x.YAZIID }, new
+                                                {
+                                                    @onclick = "return confirm" + "('Bu ürün kaydı silinsin mi? ');"
+                                                })
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <a href="/Admin/YaziGetir/@x.YAZIID" type="button" class="btn rounded-pill btn-outline-success">Güncelle</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <div style="padding-left:20px;">
+                            @Html.PagedListPager((PagedList.IPagedList)Model, ysayfa => Url.Action("YaziYonetim", new { ysayfa, search = Request.QueryString["search"] }))
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javaScript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+<script>
+    function searchProducts() {
+        var input = document.getElementById("searchInput").value.toLowerCase();
+        var table = document.getElementById("productTable");
+        var rows = table.getElementsByTagName("tr");
+
+        for (var i = 1; i < rows.length; i++) {
+            var title = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+            if (title.indexOf(input) > -1) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+@if (TempData["ekle"] != null)
+{
+    <script type="text/javascript">
+        toastr["success"]("Yeni Kayıt Tamamlandı!!!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["hata"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("İşleminiz Başarısız oldu!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["guncelle"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("Ürün Üzerindeki Değişiklikler Kaydedildi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["anagun"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("Ana Sayfa Üzerindeki Değişiklikler Kaydedildi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["sil"] != null)
+{
+    <script type="text/javascript">
+        toastr["info"]("Ürün Kaydınız Silindi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}

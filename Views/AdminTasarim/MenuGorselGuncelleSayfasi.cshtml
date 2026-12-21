@@ -1,0 +1,160 @@
+﻿@using A101_WEB.Models
+@model List<TBLMENURESIM>
+
+@{
+    ViewBag.Title = "MenuGorselGuncelle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<script src="~/Scripts/jquery-3.7.0.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+<style>
+    .xxx-form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .xxx-form-input {
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .xxx-preview-image {
+        margin-top: 5px;
+        border: 2px solid purple;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        Menü Görsellerini Güncelle
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-items-center table-flush table-borderless">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Başlık</th>
+                                    <th>Mevcut Resim</th>
+                                    <th>Güncelle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var x in Model)
+                                    {
+                                        <tr>
+                                            <td>@x.ID</td>
+                                            <td>@x.BASLIK</td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(x.RESIM))
+                                                {
+                                                    <img src="~/MenuResimler/@x.RESIM" height="100" style="border-radius:5px;" alt="Mevcut Resim" />
+                                                }
+                                                else
+                                                {
+                                                    <span>Resim yok</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @using (Html.BeginForm("MenuGorselGuncelle", "AdminTasarim", new { id = x.ID }, FormMethod.Post, new { enctype = "multipart/form-data", @class = "xxx-form-container" }))
+                                                {
+                                                    <input type="text" name="BASLIK" value="@x.BASLIK" class="form-control xxx-form-input" placeholder="Yeni başlık girin" />
+                                                    <input type="file" name="RESIM" class="form-control xxx-form-input" accept="image/jpeg,image/jpg,image/gif,image/png" onchange="previewImage(this, 'xxx-preview-@x.ID')" />
+                                                    <img id="xxx-preview-@x.ID" class="xxx-preview-image" style="width:100px;height:90px;display:none;" alt="Önizleme" />
+                                                    <button type="submit" class="btn btn-success">Güncelle</button>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4">
+                                            <div style="border-radius: 10px;" class="alert-info">
+                                                <h4 style="text-align:center; margin:10px; padding:10px;">Kayıtlı menü görseli yok</h4>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay toggle-menu"></div>
+    </div>
+</div>
+
+<a href="javascript:void();" class="back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+<script>
+    function previewImage(input, previewId) {
+        var preview = document.getElementById(previewId);
+        if (input.files && input.files[0]) {
+            preview.src = window.URL.createObjectURL(input.files[0]);
+            preview.style.display = 'block';
+        } else {
+            preview.style.display = 'none';
+        }
+    }
+</script>
+
+@if (TempData["guncelle"] != null)
+{
+    <script type="text/javascript">
+        toastr["warning"]("Değişiklikler Kaydedildi!")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["hata"] != null)
+{
+    <script type="text/javascript">
+        toastr["error"]("@TempData["hata"]")
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
